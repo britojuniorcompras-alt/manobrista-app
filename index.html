@@ -10,7 +10,7 @@
 <link rel="apple-touch-icon" href="icone-192.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@500;600;700&family=Barlow+Semi+Condensed:wght@700&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#271B31);--ink:light-dark(#271B31,#fff);--soft:light-dark(#5d4f68,#cdbfd8);--card:light-dark(#f1ecf4,#393149);--line:light-dark(#b9abc4,#6b5d7c);--go:#F3703A;--goink:#271B31;--ok:light-dark(#0f7a47,#5fd79c);--bad:light-dark(#c21f3a,#ff8a9a)}
+:root,.tm[data-tema=ameixa]{color-scheme:light dark;--bg:light-dark(#fff,#271B31);--ink:light-dark(#271B31,#fff);--soft:light-dark(#5d4f68,#cdbfd8);--card:light-dark(#f1ecf4,#393149);--line:light-dark(#b9abc4,#6b5d7c);--go:#F3703A;--goink:#271B31;--ok:light-dark(#0f7a47,#5fd79c);--bad:light-dark(#c21f3a,#ff8a9a)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 body{margin:0;background:var(--bg);color:var(--ink);font:500 17px/1.45 Barlow,system-ui,sans-serif;overflow-x:clip}
@@ -19,29 +19,33 @@ button,input,textarea,select{font:inherit;color:inherit}button{cursor:pointer;to
 :focus-visible{outline:3px solid var(--go);outline-offset:3px}
 svg.i{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;flex:none}
 #app{max-width:560px;margin:auto;padding:0 16px 40px;display:grid;gap:18px}
-.b{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;min-height:64px;padding:12px 18px;border:0;border-radius:20px;background:var(--card);font-size:19px;font-weight:700;text-decoration:none;color:var(--ink);text-align:center}
-.b.go{background:var(--go);color:var(--goink);min-height:72px;font-size:22px}.b:active{transform:scale(.98)}.b[disabled]{opacity:.45}
+.b{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;min-height:64px;padding:12px 18px;border:0;border-radius:var(--r);background-color:var(--card);font-size:19px;font-weight:700;text-decoration:none;color:var(--ink);text-align:center}
+.b.go{background-color:var(--go);color:var(--goink);min-height:72px;font-size:22px}.b[disabled]{opacity:.45}
 .b.txt{background:none;min-height:48px;font-size:17px;text-decoration:underline;text-underline-offset:4px}
 .soft{color:var(--soft)}.row{display:flex;gap:12px;align-items:center}.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.g{display:grid;gap:8px}
 label.f{display:grid;gap:6px;font-weight:600}
 .in{width:100%;min-height:58px;padding:12px 16px;border:2px solid var(--line);border-radius:16px;background:transparent;font-size:20px;font-weight:600}
+.b,.car,.av,.ph,.chk,.mini,.pes,.nota,.mod{box-shadow:var(--s);background-image:var(--bi)}.b,.car,.ph,.hero,.mini,header button{transition:transform .09s,box-shadow .09s}
+.b.go,.hero{box-shadow:var(--sg);background-image:var(--gi)}.b.txt{box-shadow:none;background-image:none}.in{box-shadow:var(--si)}
+.b:active,.car:active,button.ph:active,.hero:active,header button:active,.mod:active{transform:translateY(var(--ty));box-shadow:var(--sa)}.b.txt:active{transform:none;box-shadow:none}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:var(--fundo)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <style>
-header{background:#271B31;color:#fff}header div{max-width:560px;margin:auto;padding:14px 16px;display:flex;align-items:center;gap:12px;min-height:72px}
-header b{display:block;font-size:21px;line-height:1.1}header span{font-size:15px;color:#cdbfd8}header p{flex:1}header img{display:block;height:50px;width:auto}header.gr div{padding-block:26px;text-align:center}header.gr img{height:auto;width:min(78%,300px);margin:0 auto 10px}
-header button{width:52px;height:52px;border:0;border-radius:16px;background:#4a3f5e;color:#fff;display:grid;place-items:center}
+header{background:var(--hd);color:#fff}header div{max-width:560px;margin:auto;padding:14px 16px;display:flex;align-items:center;gap:12px;min-height:72px}
+header b{display:block;font-size:21px;line-height:1.1}header span{font-size:15px;color:#ffffffd0}header p{flex:1}header img{display:block;height:50px;width:auto}header.gr div{padding-block:26px;text-align:center}header.gr img{height:auto;width:min(78%,300px);margin:0 auto 10px}
+header button{width:52px;height:52px;border:0;border-radius:16px;background-color:var(--hb);color:#fff;display:grid;place-items:center}
 #aviso{background:#c21f3a;color:#fff;padding:12px 16px;text-align:center;font-weight:600}
 #app{padding-top:20px}
-.hero{border:0;border-radius:28px;background:var(--go);color:var(--goink);padding:22px 20px 20px;display:grid;justify-items:center;gap:10px;width:100%;font-size:30px;line-height:1.1;font-weight:700}
-.hero svg{width:min(100%,250px)}.hero:active{transform:scale(.985)}
+.hero{border:0;border-radius:calc(var(--r) + 8px);background-color:var(--go);color:var(--goink);padding:22px 20px 20px;display:grid;justify-items:center;gap:10px;width:100%;font-size:30px;line-height:1.1;font-weight:700}
+.hero svg{width:min(100%,250px)}
 .pl{display:inline-grid;width:148px;border:2px solid #111;border-radius:8px;background:#fff;color:#111;overflow:hidden;text-align:center;flex:none}
 .pl i{background:#1b3f94;color:#fff;font:700 10px/15px Barlow,sans-serif}.pl b,.pl input{font:700 29px/36px "Barlow Semi Condensed",Barlow,sans-serif;letter-spacing:.04em}
 .pl.big{width:100%;border-width:4px;border-radius:18px}.pl.big i{font-size:18px;line-height:30px}
 .pl.big input{font-size:58px;line-height:1;height:98px;width:100%;border:0;background:#fff;color:#111;text-align:center;text-transform:uppercase;padding:0}.pl input::placeholder{color:#b8b8b8}
-.car{display:flex;gap:14px;align-items:center;width:100%;border:0;text-align:left;background:var(--card);border-radius:20px;padding:14px;min-height:88px}
+.car{display:flex;gap:14px;align-items:center;width:100%;border:0;text-align:left;background-color:var(--card);border-radius:var(--r);padding:14px;min-height:88px}
 .car p{line-height:1.25}.car strong{display:block;font-size:18px}.car small{font-size:15px;color:var(--soft);font-weight:600}.bad{color:var(--bad)!important;font-weight:700}.ok{color:var(--ok);font-weight:700}
 .tabs button[aria-pressed=true],.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg)}.tabs .b{min-height:56px;font-size:18px}
 .chips{display:flex;flex-wrap:wrap;gap:10px}.chips .b{width:auto;min-height:56px;font-size:18px}
@@ -51,8 +55,8 @@ header button{width:52px;height:52px;border:0;border-radius:16px;background:#4a3
 .ph input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer;font-size:0}.ph:focus-within{outline:3px solid var(--go);outline-offset:3px}
 .ph em{position:absolute;left:0;right:0;top:0;background:#271B31e0;color:#fff;font-style:normal;font-size:15px;padding:5px 8px;z-index:1;pointer-events:none}.ph svg.i{width:40px;height:40px}
 .map{width:min(100%,370px);margin:auto;display:block;touch-action:manipulation;user-select:none}.map .z{fill:var(--card);stroke:var(--ink);stroke-width:2.5;cursor:pointer}.map .v{fill:light-dark(#c9dcea,#56708a)}.map .w{fill:var(--ink)}.map .z:active,.map .z:focus-visible{fill:var(--go);outline:none}
-.map text{font:700 14px Barlow,sans-serif;fill:var(--ink);text-anchor:middle;pointer-events:none}.map .m circle{fill:var(--go);stroke:#271B31;stroke-width:2.5}.map .m.n circle{fill:#c21f3a;stroke:#fff}.map .m text{fill:#271B31;font-size:15px}.map .m.n text{fill:#fff}.map .m{pointer-events:none}
-.av{display:flex;gap:12px;align-items:center;background:var(--card);border-radius:18px;padding:10px 12px}.av>p{flex:1;line-height:1.25}.num{width:34px;height:34px;border-radius:50%;background:var(--go);color:#271B31;display:grid;place-items:center;font-weight:700;flex:none}.num.n{background:#c21f3a;color:#fff}
+.map text{font:700 14px Barlow,sans-serif;fill:var(--ink);text-anchor:middle;pointer-events:none}.map .m circle{fill:#F3703A;stroke:#271B31;stroke-width:2.5}.map .m.n circle{fill:#c21f3a;stroke:#fff}.map .m text{fill:#271B31;font-size:15px}.map .m.n text{fill:#fff}.map .m{pointer-events:none}
+.av{display:flex;gap:12px;align-items:center;background:var(--card);border-radius:18px;padding:10px 12px}.av>p{flex:1;line-height:1.25}.num{width:34px;height:34px;border-radius:50%;background:#F3703A;color:#271B31;display:grid;place-items:center;font-weight:700;flex:none}.num.n{background:#c21f3a;color:#fff}
 .mini{position:relative;width:56px;height:56px;border-radius:14px;overflow:hidden;background:var(--bg);display:grid;place-items:center;border:0;flex:none;padding:0}.mini img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.mini input{position:absolute;inset:0;opacity:0;width:100%;height:100%;font-size:0}
 dl{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;margin:0;font-size:18px}dt{color:var(--soft)}dd{margin:0;font-weight:700;overflow-wrap:anywhere}
 .chk{display:flex;gap:14px;align-items:center;min-height:64px;background:var(--card);border-radius:20px;padding:12px 16px;font-weight:700}.chk input{width:32px;height:32px;accent-color:#F3703A;flex:none}
@@ -76,6 +80,22 @@ dialog{border:0;border-radius:26px;background:var(--bg);color:var(--ink);width:m
 #pick{width:100%;max-width:100%;height:100%;max-height:100%;border-radius:0;padding:12px 14px 0;margin:0}#pick[open]{display:flex;flex-direction:column;gap:12px}
 #pick .sug{flex:1;overflow-y:auto;align-content:start;padding-bottom:55vh}#pick .sug .b{min-height:52px;padding-block:8px;flex-wrap:wrap;gap:2px 8px}
 .mod{display:flex;align-items:center;gap:12px;text-align:left}.mod span{flex:1;line-height:1.2}.mod i{font-style:normal;color:var(--soft)}
+
+/* ---------- 10 interfaces: cor, forma e tipo de relevo ---------- */
+:root,.tm[data-tema=ameixa]{--r:20px;--hd:#271B31;--hb:#4a3f5e;--vd:#ffd9c6;--fundo:var(--bg);--ty:5px;--bi:linear-gradient(#ffffff1f,#ffffff00 60%);--gi:linear-gradient(#ffffff4d,#ffffff00 55%);
+--s:0 6px 0 light-dark(#cfc3d8,#1b1223),0 11px 16px #0003;--sg:0 7px 0 #a8431a,0 14px 22px #0004;--sa:0 1px 0 #0005;--si:inset 0 2px 5px #0002}
+:root[data-tema=vinho],.tm[data-tema=vinho]{color-scheme:light;--bg:#f7efe9;--ink:#3d0f13;--soft:#7b4c4f;--card:#fff;--line:#d3b3ae;--go:#7d1f26;--goink:#fff;--vd:#f3c9c4;--ok:#23693f;--bad:#b3122a;--hd:#5b1419;--hb:#7d2a30;--r:16px;--bi:none;--gi:linear-gradient(#ffffff38,#ffffff00 60%);--ty:3px;--s:0 1px 2px #5b141926,0 6px 14px #5b141929,0 14px 28px #5b14191a;--sg:0 2px 4px #5b141966,0 12px 24px #5b141973;--sa:0 1px 3px #5b141955}
+:root[data-tema=azulejo],.tm[data-tema=azulejo]{color-scheme:light;--bg:#fff;--ink:#0b2a6b;--soft:#4a639b;--card:#e8effc;--line:#9db4e4;--go:#1450c8;--goink:#fff;--vd:#bcd3ff;--ok:#11713f;--bad:#c4152f;--hd:#0b2a6b;--hb:#2850a8;--r:12px;--fundo:radial-gradient(circle at 50% 50%,#1450c814 0 7px,#0000 8px),radial-gradient(circle at 0 0,#1450c81a 0 11px,#0000 12px),#fff;--s:0 6px 0 #a9bfec,0 11px 14px #0b2a6b33;--sg:0 7px 0 #0a2f80,0 14px 20px #0b2a6b55;--sa:0 1px 0 #0a2f80}
+:root[data-tema=azulejo] body::before{background-size:44px 44px}
+:root[data-tema=claro],.tm[data-tema=claro]{color-scheme:light;--bg:#e4e7ee;--ink:#29303f;--soft:#58627a;--card:#e4e7ee;--line:#c3c9d6;--go:#c8431b;--goink:#fff;--vd:#ffd8cb;--ok:#14693b;--bad:#bd1630;--hd:#29303f;--hb:#434c60;--r:24px;--bi:none;--gi:linear-gradient(145deg,#df5a31,#b93a14);--ty:1px;--s:7px 7px 14px #b4bac8,-7px -7px 14px #fff;--sg:7px 7px 16px #b4bac8,-7px -7px 14px #fff,inset 0 1px 1px #fff8;--sa:inset 5px 5px 10px #b4bac8,inset -5px -5px 10px #fff;--si:inset 4px 4px 9px #b4bac8,inset -4px -4px 9px #fff}
+:root[data-tema=escuro],.tm[data-tema=escuro]{color-scheme:dark;--bg:#23262d;--ink:#f1f3f7;--soft:#b3bac8;--card:#23262d;--line:#454b58;--go:#35c48a;--goink:#06251a;--vd:#c9ffe8;--ok:#5fe0a7;--bad:#ff8c98;--hd:#1b1d23;--hb:#23262d;--r:24px;--bi:none;--gi:linear-gradient(145deg,#4fe0a4,#27a873);--ty:1px;--s:7px 7px 15px #15171c,-6px -6px 14px #343944;--sg:7px 7px 16px #15171c,-6px -6px 14px #343944,inset 0 1px 1px #fff8;--sa:inset 5px 5px 10px #15171c,inset -5px -5px 10px #343944;--si:inset 4px 4px 9px #15171c,inset -4px -4px 9px #343944}
+:root[data-tema=garagem],.tm[data-tema=garagem]{color-scheme:dark;--bg:#0f3b34;--ink:#fff;--soft:#b9d9d2;--card:#1c564c;--line:#4c8a7e;--go:#ffd02e;--goink:#1c2a12;--vd:#fff3bd;--ok:#8df0b9;--bad:#ffaaa8;--hd:#0a2a25;--hb:#1c564c;--r:14px;--s:0 6px 0 #082420,0 12px 16px #0005;--sg:0 8px 0 #a87f00,0 16px 22px #0006;--sa:0 1px 0 #082420}
+:root[data-tema=sol],.tm[data-tema=sol]{color-scheme:light;--bg:#fff;--ink:#000;--soft:#3a3a3a;--card:#fff;--line:#000;--go:#ffc400;--goink:#000;--vd:#fff;--ok:#006b32;--bad:#c4001d;--hd:#000;--hb:#333;--r:10px;--bi:none;--gi:none;--ty:4px;--s:0 0 0 3px #000,5px 7px 0 2px #000;--sg:0 0 0 3px #000,6px 9px 0 2px #000;--sa:0 0 0 3px #000;--si:none}
+:root[data-tema=ouro],.tm[data-tema=ouro]{color-scheme:dark;--bg:#14110d;--ink:#fbf3df;--soft:#cdbf9f;--card:#2a241b;--line:#6b5b3b;--go:#d9b25f;--goink:#231a07;--vd:#fff4d3;--ok:#8fdda8;--bad:#ff9c94;--hd:#0b0907;--hb:#2f281c;--r:18px;--fundo:radial-gradient(120% 60% at 50% 0,#3a2f1c,#14110d 70%);--bi:linear-gradient(#fff2,#fff0 45%);--gi:linear-gradient(#fbe7ae,#d9b25f 45%,#b48a34);--ty:4px;--s:inset 0 1px 0 #ffe9b540,0 5px 0 #0a0805,0 12px 18px #000a;--sg:inset 0 1px 0 #fff9,0 6px 0 #74551a,0 14px 26px #000b;--sa:inset 0 2px 5px #0008}
+:root[data-tema=vidro],.tm[data-tema=vidro]{color-scheme:dark;--bg:#12355b;--ink:#fff;--soft:#d5e6f7;--card:#ffffff2b;--line:#ffffff66;--go:#fff;--goink:#0f3157;--vd:#a9cdf0;--ok:#a6f5c8;--bad:#ffc2c6;--hd:#0c2743;--hb:#ffffff2b;--r:26px;--fundo:radial-gradient(90% 50% at 0 0,#3f8fd0,#0000),radial-gradient(90% 60% at 100% 100%,#1f8a8c,#0000),#12355b;--bi:linear-gradient(#ffffff40,#ffffff0d);--gi:linear-gradient(#fff,#dbeaf8);--ty:3px;--s:inset 0 1px 0 #ffffff80,inset 0 0 0 1px #ffffff33,0 10px 22px #0005;--sg:inset 0 -3px 0 #b9d2ea,0 14px 28px #0006;--sa:inset 0 2px 8px #0005}
+:root[data-tema=neon],.tm[data-tema=neon]{color-scheme:dark;--bg:#0b0e14;--ink:#eef6ff;--soft:#a9b8cc;--card:#171c27;--line:#3a465c;--go:#26d9ff;--goink:#02222b;--vd:#d5f8ff;--ok:#6cf0b0;--bad:#ff8fa3;--hd:#06080c;--hb:#171c27;--r:18px;--ty:3px;--gi:linear-gradient(#a5f1ff,#26d9ff 60%);--s:inset 0 0 0 1px #2d3a50,0 4px 0 #05070b,0 8px 16px #000a;--sg:0 5px 0 #0b7f99,0 0 30px #26d9ff73;--sa:0 0 14px #26d9ff99}
+header button{box-shadow:inset 0 1px 0 #ffffff40,0 4px 0 #0005,0 7px 12px #0005}header button:active{box-shadow:inset 0 2px 5px #0006}#lista,.g:has(>.car){gap:14px}.in::placeholder{color:var(--soft);opacity:.85}
+.tms{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.tm i{font-style:normal;display:block;border-radius:var(--r);background-color:var(--go);background-image:var(--gi);color:var(--goink);box-shadow:var(--sg);padding:12px 6px;font-size:17px}.tm[aria-pressed=true]{border-color:var(--go);outline:3px solid var(--ink)}.tm{border:3px solid #0000;border-radius:22px;padding:14px 12px 12px;background:var(--fundo);color:var(--ink);display:grid;gap:12px;font-weight:700;text-align:center;min-height:128px;align-content:space-between;outline:1px solid #8886;outline-offset:-3px}
 [hidden]{display:none!important}
 </style>
 <header><div><button id="bk" data-a="volta" aria-label="Voltar" hidden><svg class="i" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><p><img src="logo.png" alt="a bela Sintra" width="800" height="406"><span id="sub">Manobrista</span></p><button id="cg" data-a="cfg" aria-label="Ajustes"><svg class="i" viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2.4"/><circle cx="8" cy="17" r="2.4"/></svg></button></div></header>
@@ -95,6 +115,9 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
 const IC={cam:'<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.6"/>',ok:'<path d="M5 12.5l5 5L19.5 7"/>',x:'<path d="M6 6l12 12M18 6L6 18"/>',zap:'<path d="M4 20l1.5-4A8 8 0 1 1 9 19z"/>',lupa:'<circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5"/>',copy:'<path d="M9 9h11v11H9zM5 15H4V4h11v1"/>'};
 const ic=n=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${IC[n]}</svg>`;
 const CANTOS=[['fe','Frente esquerda'],['fd','Frente direita'],['te','Traseira esquerda'],['td','Traseira direita']];
+const TEMAS=[['ameixa','Ameixa 3D'],['vinho','Vinho Sintra'],['azulejo','Azulejo'],['claro','Relevo claro'],['escuro','Relevo escuro'],['garagem','Garagem'],['sol','Sol forte'],['ouro','Ouro'],['vidro','Vidro'],['neon','Neon']];
+const usaTema=t=>{document.documentElement.dataset.tema=t;document.querySelector('meta[name=theme-color]').content=getComputedStyle(document.documentElement).getPropertyValue('--hd').trim();try{localStorage.setItem('valet-tema',t)}catch{}};
+let tema0='ameixa';try{tema0=localStorage.getItem('valet-tema')||tema0}catch{}usaTema(TEMAS.some(t=>t[0]===tema0)?tema0:'ameixa');
 const TIPOS=['Risco','Amassado','Quebrado','Trincado','Peça faltando','Outro'];
 const CORES=['Preto','Branco','Prata','Cinza','Vermelho','Azul','Outra'];
 
@@ -141,7 +164,7 @@ const ver=(k,nome)=>c.fotos.includes(k)?`<button class="ph has" data-a="zoom" da
 const T={
 login(){return `<h1>Entrar</h1><form id="flog" class="g" style="gap:16px"><label class="f">Usuário<input class="in" id="lu" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false"></label><label class="f">Senha<input class="in" id="ls" type="password" autocomplete="current-password"></label><button class="b go" id="lb">Entrar</button></form><p class="soft">O gerente entra com o e-mail. O manobrista entra com o usuário que o gerente criou.</p>`},
 home(){const R=carros.filter(k=>k.status==='rascunho'),n=carros.filter(k=>k.status==='patio').length;
-return `<button class="hero" data-a="novo"><svg viewBox="0 0 250 92" aria-hidden="true"><path d="M12 66q-4-22 16-26l30-5Q82 10 112 10h28q26 0 48 24l32 6q20 4 18 26z" fill="#271B31"/><path d="M72 36q16-16 40-16h6v16zM126 20h14q18 0 32 16h-46z" fill="#ffd9c6"/><circle cx="64" cy="68" r="19" fill="#271B31" stroke="#F3703A" stroke-width="5"/><circle cx="190" cy="68" r="19" fill="#271B31" stroke="#F3703A" stroke-width="5"/><circle cx="64" cy="68" r="6" fill="#ffd9c6"/><circle cx="190" cy="68" r="6" fill="#ffd9c6"/><path d="M226 46h10v8h-10z" fill="#ffd9c6"/></svg>Receber carro</button>${ONLINE?'':'<p class="nota">Demonstração: aqui os dados ficam só neste aparelho.</p>'}
+return `<button class="hero" data-a="novo"><svg viewBox="0 0 250 92" aria-hidden="true"><path d="M12 66q-4-22 16-26l30-5Q82 10 112 10h28q26 0 48 24l32 6q20 4 18 26z" style="fill:var(--goink)"/><path d="M72 36q16-16 40-16h6v16zM126 20h14q18 0 32 16h-46z" style="fill:var(--vd)"/><circle cx="64" cy="68" r="19" style="fill:var(--goink);stroke:var(--go);stroke-width:5"/><circle cx="190" cy="68" r="19" style="fill:var(--goink);stroke:var(--go);stroke-width:5"/><circle cx="64" cy="68" r="6" style="fill:var(--vd)"/><circle cx="190" cy="68" r="6" style="fill:var(--vd)"/><path d="M226 46h10v8h-10z" style="fill:var(--vd)"/></svg>Receber carro</button>${ONLINE?'':'<p class="nota">Demonstração: aqui os dados ficam só neste aparelho.</p>'}
 ${R.length?`<section class="g"><h2>Cadastro pela metade</h2>${R.map(k=>`<button class="car" data-a="abre" data-id="${k.id}">${placa(k.placa)}<p><strong>Continuar</strong><small>parou no passo ${Math.floor(k.passo)} de 4</small></p></button>`).join('')}</section>`:''}
 <div class="two tabs"><button class="b" data-a="aba" data-k="patio" aria-pressed="${aba==='patio'}">No pátio (${n})</button><button class="b" data-a="aba" data-k="hist" aria-pressed="${aba==='hist'}">Histórico</button></div>
 <div class="lupa">${ic('lupa')}<input class="in" id="busca" type="search" placeholder="${aba==='hist'?'Ex.: evoque ou bmw x5':'Carro, placa ou ticket'}" aria-label="Buscar por carro, placa ou ticket" autocomplete="off" value="${esc(busca)}"></div>
@@ -177,10 +200,10 @@ devolver(){const n=novas(c);return `<div class="row" style="flex-wrap:wrap">${pl
 cfg(){const g=eu.papel==='gerente';return `<h1>Ajustes</h1>${ONLINE?`<div class="nota g"><b>${esc(eu.nome)}</b><span id="est">${estado()}</span>${erroEnvio?`<span class="bad">${esc(erroEnvio)}</span>`:''}<button class="b" style="background:var(--bg)" data-a="sair">Sair deste celular</button></div>`:''}
 ${ONLINE&&g?`<h2>Manobristas</h2><div id="eq" class="g"><p class="soft">Carregando a equipe</p></div><button class="b" data-a="novomano">Cadastrar manobrista</button>`:''}
 ${g?`<h2>Dados do recibo</h2><label class="f">Nome<input class="in" id="nome" value="${esc(cfg.nome)}"></label><label class="f">Razão social<input class="in" id="razao" value="${esc(cfg.razao)}"></label><label class="f">CNPJ<input class="in" id="cnpj" inputmode="numeric" value="${esc(cfg.cnpj)}"></label>
-<label class="f">Apagar carros devolvidos depois de<select class="in" id="dias">${[15,30,60,90].map(d=>`<option value="${d}" ${cfg.dias===d?'selected':''}>${d} dias</option>`).join('')}</select></label><p class="soft">Carros com avaria nova nunca são apagados sozinhos.</p><button class="b go" data-a="salvacfg">Salvar</button>`:''}<h2>Espaço das fotos</h2><div id="esp" class="g"></div>`}
+<label class="f">Apagar carros devolvidos depois de<select class="in" id="dias">${[15,30,60,90].map(d=>`<option value="${d}" ${cfg.dias===d?'selected':''}>${d} dias</option>`).join('')}</select></label><p class="soft">Carros com avaria nova nunca são apagados sozinhos.</p><button class="b go" data-a="salvacfg">Salvar</button>`:''}<h2>Aparência</h2><div class="tms">${TEMAS.map(([k,n])=>`<button class="tm" data-tema="${k}" data-a="tema" data-k="${k}" aria-pressed="${document.documentElement.dataset.tema===k}">${n}<i>Receber</i></button>`).join('')}</div><h2>Espaço das fotos</h2><div id="esp" class="g"></div>`}
 };
 const iso=t=>{const d=new Date(t);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
-const cartao=k=>{const n=novas(k),v=velhas(k),t=aba==='hist'?k.entrada:k.entrada;return `<button class="car" data-a="abre" data-id="${k.id}">${placa(k.placa)}<p><strong>${esc(k.modelo||'Sem modelo')}</strong><small>Ticket ${esc(k.ticket||'?')}, ${aba==='hist'?'':dia(t)+' '}${hr(t)}${k.saida?' às '+hr(k.saida):''}${k.status==='patio'&&k.vaga?'<br>'+esc(k.vaga):''}</small>${n?`<br><small class="bad">${qtd(n,'avaria')} nova${n>1?'s':''}</small>`:v?`<br><small>${qtd(v,'avaria')} na chegada</small>`:''}</p></button>`};
+const cartao=k=>{const n=novas(k),v=velhas(k),t=aba==='hist'?k.entrada:k.entrada;return `<button class="car" data-a="abre" data-id="${k.id}">${placa(k.placa)}<p><strong>${esc(k.modelo||'Sem modelo')}</strong><small>Ticket ${esc(k.ticket||'?')}, ${aba==='hist'?'':dia(t)+' '}${hr(t)}${k.saida?' às '+hr(k.saida):''}${k.status==='patio'&&k.vaga?'<br>'+esc(k.vaga):''}</small>${n?`<br><small class="bad">${qtd(n,'avaria')} nova${n>1?'s':''}</small>`:v?`<br><small>${qtd(v,'avaria')}</small>`:''}</p></button>`};
 const lista=()=>{let q=busca,d=aba==='hist'?dataF:'';
 /* aceita o dia junto do texto: "evoque 15/12", "bmw ontem" */
 q=q.replace(/\b(\d{1,2})[\/.-](\d{1,2})(?:[\/.-](\d{2,4}))?\b/,(_,a,b,y)=>{const h=new Date;let x=new Date(y?(+y<100?2000+ +y:+y):h.getFullYear(),b-1,a);if(!y&&x>h)x.setFullYear(x.getFullYear()-1);d=iso(x);return ''}).replace(/\b(hoje|ontem)\b/i,m=>{const x=new Date;if(/ontem/i.test(m))x.setDate(x.getDate()-1);d=iso(x);return ''});
@@ -212,7 +235,10 @@ const recibo=()=>[`*${cfg.nome}: recibo do manobrista*`,`${cfg.razao}, CNPJ ${cf
 
 /* fotos antigas eram texto (data:), as novas são binárias e ocupam menos */
 const poe=(g,v)=>{if(typeof v==='string'){g.src=v;return}const u=URL.createObjectURL(new Blob([v],{type:'image/jpeg'}));g.onload=()=>URL.revokeObjectURL(u);g.src=u};
-const pinta=async(topo)=>{if(!eu)tela='login';else if(tela==='login'||tela!=='home'&&tela!=='cfg'&&!c)tela='home';app.innerHTML=T[tela]();$('bk').hidden=tela==='home'||tela==='login';$('cg').hidden=tela!=='home';document.querySelector('header').classList.toggle('gr',tela==='login');
+/* a tela sempre combina com a situação do carro: botão voltar do celular não reabre cadastro já guardado */
+const confereTela=()=>{if(!eu)tela='login';else if(tela==='login'||tela!=='home'&&tela!=='cfg'&&!c)tela='home';else if(tela==='receber'&&c.status!=='rascunho'||tela==='devolver'&&c.status!=='patio')tela='carro';else if(tela==='carro'&&c.status==='rascunho')tela='receber'};
+const fechaTudo=()=>document.querySelectorAll('dialog[open]').forEach(d=>d.close());
+const pinta=async(topo)=>{confereTela();if(tela==='home'){c=null;for(const k of carros.filter(k=>k.status==='rascunho'&&!k.placa&&!k.modelo&&!k.fotos.length))await apaga(k);if(tela!=='home')return}app.innerHTML=T[tela]();$('bk').hidden=tela==='home'||tela==='login';$('cg').hidden=tela!=='home';document.querySelector('header').classList.toggle('gr',tela==='login');
 topo2();
 if(topo)scrollTo(0,0);if(tela==='cfg'){espaco();equipe()}if($('ass'))ligaAss();
 app.querySelectorAll('svg.map').forEach(m=>{if(tela!=='carro')m.querySelectorAll('.z').forEach(z=>{z.setAttribute('tabindex','0');z.setAttribute('role','button');z.setAttribute('aria-label',z.dataset.z)})});
@@ -222,7 +248,7 @@ const mb=n=>n>=1e9?(n/1e9).toLocaleString('pt-BR',{maximumFractionDigits:1})+' G
 const espaco=async()=>{const K=carros.filter(k=>k.status!=='rascunho'),P=K.map(k=>Object.values(k.peso||{}).reduce((a,b)=>a+b,0)),t=P.reduce((a,b)=>a+b,0),com=P.filter(Boolean).length;let e={};try{e=await navigator.storage.estimate()}catch{}if(!$('esp'))return;const usa=e.usage||t,q=e.quota||0;
 $('esp').innerHTML=`${q?`<div class="barra"><i style="width:${Math.min(100,usa/q*100)}%"></i></div>`:''}<p>${qtd(K.length,'carro')} guardado${K.length===1?'':'s'}, usando ${mb(usa)}${q?` de ${mb(q)} que este aparelho libera`:''}.</p>${com?`<p>Média de ${(t/com/1e6).toLocaleString('pt-BR',{maximumFractionDigits:2})} MB por carro. No seu ritmo, 500 carros por mês ocupam ${mb(t/com*500)}.</p>`:''}`};
 const vai=t=>{tela=t;lembra();const h=t==='home'?'':'#'+t;if(location.hash!==h)location.hash=h;return pinta(1)};
-addEventListener('hashchange',()=>{const t=location.hash.slice(1)||'home';if(t!==tela&&T[t]&&eu&&t!=='login'){tela=t;pinta(1)}});
+addEventListener('hashchange',()=>{const t=location.hash.slice(1)||'home';fechaTudo();if(t!==tela&&T[t]&&eu&&t!=='login'){tela=t;pinta(1)}});
 
 /* ---------- fotos ---------- */
 const bytes=(k,q)=>new Promise((ok,no)=>k.toBlob(b=>b?b.arrayBuffer().then(ok,no):no(),'image/jpeg',q));
@@ -295,27 +321,29 @@ const anulaAss=async()=>{if(tela!=='receber')return;c.ciencia='';if(c.fotos.incl
 const sha=async v=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',v))].map(b=>b.toString(16).padStart(2,'0')).join('');
 const selar=async k=>{k.h??={};for(const f of [...k.fotos])if(!k.h[f]){const v=await get('fotos',k.id+'/'+f);if(v instanceof ArrayBuffer)k.h[f]=await sha(v);else k.fotos=k.fotos.filter(x=>x!==f)}};
 const pend=k=>ONLINE&&k.status!=='rascunho'&&(!k.up||!k.up.c||k.status==='devolvido'&&!k.up.d||Object.keys(k.h||{}).some(f=>!k.up.f.includes(f)));
-const estado=()=>{const n=carros.filter(pend).length;return (rede?'':'sem internet, ')+(n?`${qtd(n,'carro')} para enviar`:rede?'tudo enviado':'nada pendente')};
+const estado=()=>{const n=carros.filter(pend).length;return erroEnvio&&rede?'erro no envio, veja Ajustes':(rede?'':'sem internet, ')+(n?`${qtd(n,'carro')} para enviar`:rede?'tudo enviado':'nada pendente')};
 const estadoCarro=k=>pend(k)?'Guardado no celular. Será enviado quando houver internet.':'Guardado no servidor.';
 const guardaK=k=>put('carros',k.id,JSON.parse(JSON.stringify(k)));
 const foto=async(k,n)=>{if(!k)return null;let v=await get('fotos',k.id+'/'+n);if(v||!sb||!k.up?.c)return v;try{const {data}=await sb.storage.from('valet-fotos').download(`${k.id}/${n}.jpg`);if(!data)return null;v=await data.arrayBuffer();if(k.h?.[n]&&await sha(v)!==k.h[n]){toast('Atenção: esta foto não confere com o registro.');return v}k.leve=0;await put('fotos',k.id+'/'+n,v);return v}catch{return null}};
 const fotosDe=(k,dev)=>{const n=new Set(k.avarias.filter(a=>a.nova).map(a=>'v-'+a.id)),o={};for(const f in k.h)if((f[0]==='d'||n.has(f))===dev)o[f]={h:k.h[f],b:k.peso?.[f]||0};return o};
 const deLinha=r=>{const a=r.chegada||{},d=r.devolucao||{},F={...a.fotos,...d.fotos},h={},peso={};for(const f in F)if(/^[a-z0-9-]{1,30}$/.test(f)){h[f]=F[f].h;peso[f]=F[f].b}const fim=r.status==='devolvido';
 return {id:r.id,status:r.status,passo:4,placa:r.placa,modelo:r.modelo,cor:a.cor||'',km:a.km||'',vaga:a.vaga||'',obs:a.obs||'',ticket:a.ticket||'',ciencia:a.ciencia||'',avarias:[...(a.avarias||[]),...(d.avarias||[]).map(x=>({...x,nova:true}))],fotos:Object.keys(h),h,peso,recebeu:r.recebido_nome,entrada:Date.parse(r.entrada),devolveu:r.devolvido_nome||'',saida:fim?Date.parse(r.saida):0,up:{c:1,d:fim?1:0,f:Object.keys(h)}}};
+const falta1=(k,n)=>n.up.f.filter(f=>!(k.h?.[f]&&!(k.up?.f||[]).includes(f)));
 const adota=async r=>{const n=deLinha(r);let k=carros.find(x=>x.id===r.id);if(k&&(k.status==='rascunho'||pend(k)&&!(r.status==='devolvido'&&k.status==='patio'))||k&&k.status===n.status)return false;
-if(k){const era=k===c&&tela==='devolver';Object.assign(k,n);if(era){toast(`Este carro já foi devolvido por ${k.devolveu}.`);vai('carro')}}else carros.push(k=n);await guardaK(k);return true};
+if(k){n.up.f=falta1(k,n);const era=k===c&&tela==='devolver';Object.assign(k,n);if(era){toast(`Este carro já foi devolvido por ${k.devolveu}.`);vai('carro')}}else carros.push(k=n);await guardaK(k);return true};
 class SemRede extends Error{}
 const vale=e=>{if(!e)return;const m=String(e.message||e);if(/fetch|network|load failed|timeout|abort/i.test(m)||e.status>=500)throw new SemRede(m);throw new Error(m)};
 const envia=async k=>{const up=k.up??={c:0,d:0,f:[]};const sobe=async fs=>{for(const f of Object.keys(fs))if(!up.f.includes(f)){const v=await get('fotos',k.id+'/'+f);if(v){const {error}=await sb.storage.from('valet-fotos').upload(`${k.id}/${f}.jpg`,new Blob([v],{type:'image/jpeg'}),{contentType:'image/jpeg',upsert:false});if(error&&!/exist|duplicate/i.test(error.message))vale(error)}up.f.push(f);await guardaK(k)}};
 if(!up.c){const {error}=await sb.from('valet_carros').insert({id:k.id,placa:k.placa,modelo:k.modelo,entrada:new Date(k.entrada).toISOString(),chegada:{ticket:k.ticket,cor:k.cor,km:k.km,vaga:k.vaga,obs:k.obs,ciencia:k.ciencia||'',avarias:k.avarias.filter(a=>!a.nova),recebeu:k.recebeu,fotos:fotosDe(k,false)}});if(error&&error.code!=='23505')vale(error);up.c=1;await guardaK(k)}
 if(k.status==='devolvido'&&!up.d){const saida=new Date(k.saida).toISOString(),{data,error}=await sb.from('valet_carros').update({status:'devolvido',saida,devolucao:{avarias:k.avarias.filter(a=>a.nova),devolveu:k.devolveu,fotos:fotosDe(k,true)}}).eq('id',k.id).eq('status','patio').select('id');vale(error);
-if(!data.length){const {data:r,error:e}=await sb.from('valet_carros').select('*').eq('id',k.id).maybeSingle();vale(e);if(r&&Date.parse(r.saida)!==k.saida){Object.assign(k,deLinha(r));await guardaK(k);toast(`${k.placa} já tinha sido devolvido por ${k.devolveu}.`);return}}
+if(!data.length){const {data:r,error:e}=await sb.from('valet_carros').select('*').eq('id',k.id).maybeSingle();vale(e);if(r&&Date.parse(r.saida)!==k.saida){const n=deLinha(r);n.up.f=falta1(k,n);Object.assign(k,n);await guardaK(k);toast(`${k.placa} já tinha sido devolvido por ${k.devolveu}.`);return}}
 up.d=1;await guardaK(k)}
 await sobe(fotosDe(k,false));if(k.status==='devolvido')await sobe(fotosDe(k,true))};
 const busca2=async()=>{const de=await get('cfg','cursor')||'2000-01-01T00:00:00Z';let mudou=false,ult=de;for(let i=0;;i+=500){const {data,error}=await sb.from('valet_carros').select('*').gte('atualizado_em',de).order('atualizado_em').order('id').range(i,i+499);vale(error);for(const r of data){if(await adota(r))mudou=true;ult=r.atualizado_em}if(data.length<500)break}
 if(ult!==de)await put('cfg','cursor',new Date(Date.parse(ult)-15000).toISOString());return mudou};
-let rodando=false,denovo=false;
-const sinc=async()=>{if(!sb||!eu)return;if(rodando){denovo=true;return}rodando=true;let mudou=false;try{erroEnvio='';for(const k of carros.filter(pend)){try{await envia(k);mudou=true}catch(e){if(e instanceof SemRede)throw e;erroEnvio=`${k.placa}: ${e.message}`}}
+let rodando=false,denovo=false,vistoEm=0;
+const confereAcesso=async()=>{if(Date.now()-vistoEm<60000)return;const {data,error}=await sb.from('valet_equipe').select('nome,papel,ativo').eq('user_id',eu.id).maybeSingle();vale(error);vistoEm=Date.now();if(!data?.ativo){eu=null;c=null;fechaTudo();await del('cfg','eu');try{await sb.auth.signOut({scope:'local'})}catch{}pinta(1);toast('Seu acesso foi bloqueado. Fale com o gerente.');return}if(data.nome!==eu.nome||data.papel!==eu.papel){eu={...eu,nome:data.nome,papel:data.papel};await put('cfg','eu',eu)}};
+const sinc=async()=>{if(!sb||!eu)return;if(rodando){denovo=true;return}rodando=true;let mudou=false;try{erroEnvio='';await confereAcesso();if(!eu)return;for(const k of carros.filter(pend)){try{await envia(k);mudou=true}catch(e){if(e instanceof SemRede)throw e;erroEnvio=`${k.placa}: ${e.message}`}}
 if(await busca2())mudou=true;rede=true}catch(e){rede=!(e instanceof SemRede)&&navigator.onLine;if(rede)erroEnvio=e.message}finally{rodando=false}
 topo2();if($('est'))$('est').textContent=tela==='carro'&&c?estadoCarro(c):estado();if(mudou&&tela==='home'){if(document.activeElement?.id==='busca')$('lista').innerHTML=lista();else pinta()}if(denovo){denovo=false;sinc()}};
 const ligaNuvem=async()=>{if(!self.supabase)await script('lib/supabase.js');if(sb)return;sb=self.supabase.createClient(SB_URL,SB_KEY,{auth:{storageKey:'valet-auth',persistSession:true,autoRefreshToken:true,detectSessionInUrl:false}});sb.auth.onAuthStateChange(ev=>{if(ev==='SIGNED_OUT'&&eu){eu=null;del('cfg','eu');pinta(1);toast('Entre de novo para continuar.')}})};
@@ -324,11 +352,11 @@ const h=iso(Date.now());let u='';try{u=localStorage.getItem('valet-limpou');loca
 app.addEventListener('submit',async e=>{e.preventDefault();if(e.target.id!=='flog')return;const u=$('lu').value.trim().toLowerCase(),p=$('ls').value;if(!u||!p)return toast('Escreva o usuário e a senha.');$('lb').disabled=true;try{await ligaNuvem();const {data,error}=await sb.auth.signInWithPassword({email:u.includes('@')?u:u+'@manobrista.invalid',password:p});
 if(error)throw new Error(/invalid/i.test(error.message)?'Usuário ou senha errados.':/fetch|network/i.test(error.message)?'Sem internet. Para entrar é preciso conexão.':error.message);
 const {data:q}=await sb.from('valet_equipe').select('nome,papel,ativo').eq('user_id',data.user.id).maybeSingle();if(!q?.ativo){await sb.auth.signOut({scope:'local'});throw new Error('Este usuário não tem acesso a este app.')}
-eu={id:data.user.id,nome:q.nome,papel:q.papel};await put('cfg','eu',eu);tela='home';await pinta(1);carregaCfg().catch(()=>{});sinc()}catch(x){toast(x.message||'Não consegui entrar.')}finally{if($('lb'))$('lb').disabled=false}});
+vistoEm=Date.now();eu={id:data.user.id,nome:q.nome,papel:q.papel};await put('cfg','eu',eu);tela='home';await pinta(1);carregaCfg().catch(()=>{});sinc()}catch(x){toast(x.message||'Não consegui entrar.')}finally{if($('lb'))$('lb').disabled=false}});
 const chama=async b=>{const {data,error}=await sb.functions.invoke('valet-equipe',{body:b});if(error){let m='Não consegui falar com o servidor.';try{m=(await error.context.json()).erro||m}catch{}throw new Error(m)}return data};
 const equipe=async()=>{if(!$('eq')||!sb)return;const {data,error}=await sb.from('valet_equipe').select('user_id,nome,usuario,papel,ativo').order('nome');if(!$('eq'))return;$('eq').innerHTML=error?'<p class="soft">Sem internet para carregar a equipe.</p>':data.filter(m=>m.papel==='manobrista').map(m=>`<div class="pes"><p><b>${esc(m.nome)}</b><br><span class="soft">Usuário: ${esc(m.usuario)}${m.ativo?'':', bloqueado'}</span></p><div class="two"><button class="b" data-a="trocasenha" data-id="${esc(m.user_id)}" data-k="${esc(m.nome)}">Trocar senha</button><button class="b" data-a="ativa" data-id="${esc(m.user_id)}" data-k="${m.ativo?'':'1'}">${m.ativo?'Bloquear':'Liberar'}</button></div></div>`).join('')||'<p class="soft">Nenhum manobrista cadastrado ainda.</p>'};
 const formu=(t,campos,bt,faz)=>{dlg.innerHTML=`<form class="g" id="fdlg"><h2>${esc(t)}</h2>${campos.map(([i,n,x])=>`<label class="f">${n}<input class="in" id="${i}" ${x||''}></label>`).join('')}<button class="b go" id="fok">${bt}</button><button class="b txt" type="button" data-a="fecha">Cancelar</button></form>`;dlg.showModal();$('fdlg').onsubmit=async e=>{e.preventDefault();$('fok').disabled=true;try{await faz(i=>$(i).value);dlg.close();equipe()}catch(x){toast(x.message)}finally{if($('fok'))$('fok').disabled=false}}};
-addEventListener('online',()=>sinc());addEventListener('offline',()=>{rede=false;topo2()});document.addEventListener('visibilitychange',()=>{if(!document.hidden)sinc()});setInterval(()=>{if(!document.hidden)sinc()},20000);
+addEventListener('online',()=>{vistoEm=0;sinc()});addEventListener('offline',()=>{rede=false;topo2()});document.addEventListener('visibilitychange',()=>{if(document.hidden){if($('cam').open)$('cam').close()}else sinc()});setInterval(()=>{if(!document.hidden)sinc()},20000);
 
 /* ---------- avarias ---------- */
 let ponto=null;
@@ -351,7 +379,7 @@ async luz(d,b){const on=!b.dataset.on;try{await fluxo.getVideoTracks()[0].applyC
 tiro(){if(!$('vid').videoWidth)return;if(modo==='placa'){const k=recorta(area2(),1100);$('cam').close();return usaPlaca(k)}
 const g=$('guia'),k=recorta(g,1024),alvo=c,n=gp+'-'+VOLTA[gi][0];g.classList.add('pisca');setTimeout(()=>g.classList.remove('pisca'),120);const t=carimba(k).then(d=>grava(alvo,n,d));t.catch(()=>toast('Não consegui salvar a foto.'));gfila.push(t);segue()},
 fechacam(){$('cam').close()},
-usaaj(){const [x,y,w,h]=aj.area(),k=document.createElement('canvas');k.width=Math.min(1000,Math.round(w));k.height=Math.round(k.width*h/w);k.getContext('2d').drawImage(aj.k,x,y,w,h,0,0,k.width,k.height);dlg.close();usaPlaca(k)},cfg(){vai('cfg')},
+usaaj(){const [x,y,w,h]=aj.area(),k=document.createElement('canvas');k.width=Math.min(1000,Math.round(w));k.height=Math.round(k.width*h/w);k.getContext('2d').drawImage(aj.k,x,y,w,h,0,0,k.width,k.height);dlg.close();usaPlaca(k)},cfg(){vai('cfg')},tema(d){usaTema(d.k);app.querySelectorAll('.tm').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===d.k))},
 volta(){if(tela==='receber'&&c.passo>1)return passo(c.passo===4?(c.avarias.length?3.5:3):c.passo===3.5?3:c.passo-1);if(tela==='devolver')return vai('carro');
 if(tela==='receber'&&!c.placa&&!c.modelo&&!c.fotos.length)apaga(c).then(()=>{c=null;vai('home')});else{c=null;vai('home')}},
 cor(d,b){c.cor=d.k;salva();app.querySelectorAll('[data-a=cor]').forEach(x=>x.setAttribute('aria-pressed',x===b))},
@@ -363,7 +391,7 @@ p4(){passo(4)},pass(){passo(c.ciencia?4:3.5)},limpaass(){ligaAss()},
 async assinou(){if(!riscou)return toast('Peça para o cliente assinar no quadro.');const v=$('ass'),k=document.createElement('canvas');k.width=800;k.height=400;k.getContext('2d').drawImage(v,0,0,800,400);await grava(c,'a-assin',await carimba(k));c.ciencia='assinou';passo(4)},
 async recusou(){await anulaAss();c.ciencia='recusou';passo(4)},
 async guiada(d){gp=d.k;modo='guia';gfila=[];vistas=new Set;const n=d.i?VOLTA.findIndex(v=>v[0]===d.i):-1;so1=n>=0&&!falta(n);gi=n>=0?n:proximo(0);if(gi<0)return;try{if(await ligaCam())mostraGuia()}catch{semCam=true;pinta();toast('A câmera ao vivo não abriu. Toque no quadro laranja para fotografar.')}},pula(){segue()},
-async guarda(){if(c.status!=='rascunho')return;const k=c;k.recebeu=eu.nome;await selar(k);k.status='patio';k.entrada=Date.now();await salva();toast('Carro guardado');aba='patio';vai('carro');sinc()},
+async guarda(){if(c.status!=='rascunho'||c.guardando)return;const k=c;k.guardando=1;try{k.recebeu=eu.nome;await selar(k)}finally{delete k.guardando}k.status='patio';k.entrada=Date.now();await salva();toast('Carro guardado');aba='patio';vai('carro');sinc()},
 descarta(){pergunta('Descartar este cadastro?','Descartar',async()=>{await apaga(c);c=null;vai('home')})},
 async tipo(d){dlg.close();await anulaAss();c.avarias.push({id:Date.now().toString(36),...ponto,tipo:d.k,nova:tela==='devolver'});await salva();pinta()},
 async tira(d){await anulaAss();c.avarias=c.avarias.filter(a=>a.id!==d.k);const f='v-'+d.k;if(c.fotos.includes(f)){c.fotos=c.fotos.filter(x=>x!==f);await del('fotos',c.id+'/'+f);if(c.peso)delete c.peso[f]}await salva();pinta()},
@@ -384,6 +412,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b
 (async()=>{await abre();if(!bd)$('aviso').hidden=false;try{navigator.storage?.persist?.()}catch{}
 cfg={...cfg,...await get('cfg','cfg')};carros=await all('carros');
 const lim=Date.now()-cfg.dias*864e5;for(const k of carros.filter(k=>k.status==='devolvido'&&k.saida<lim&&!novas(k)&&!pend(k)))await apaga(k);
+for(const k of carros.filter(k=>k.status==='rascunho'&&k.entrada<Date.now()-7*864e5))await apaga(k);
 /* fotos já enviadas saem do celular depois de 2 dias e voltam do servidor quando alguém abre a ficha */
 if(ONLINE)for(const k of carros.filter(k=>k.status==='devolvido'&&k.saida<Date.now()-1728e5&&!pend(k)&&!k.leve)){for(const f of k.fotos)await del('fotos',k.id+'/'+f);k.leve=1;await guardaK(k)}
 if(ONLINE)eu=await get('cfg','eu')||null;
