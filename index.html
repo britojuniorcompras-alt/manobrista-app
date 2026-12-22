@@ -111,7 +111,7 @@ let cfg={nome:'A BELA SINTRA',razao:'BETTENCAS RESTAURANTE LTDA',cnpj:'04.439.38
 /* no Claude o app roda em demonstração, sem servidor; no site ele liga ao Supabase */
 const ONLINE=/(^|\.)github\.io$|^localhost$/.test(location.hostname),SB_URL='https://kfgcqshhltemsochafid.supabase.co',SB_KEY='sb_publishable_-t8ynneFzBs_Xw3oEWenzA_APQqzOa-';
 let sb=null,eu=ONLINE?null:{id:'demo',nome:'Demonstração',papel:'gerente'},rede=true,erroEnvio='';
-let carros=[],c=null,tela='home',aba='patio',busca='',dataF='',soNova=false,mostra=60;
+let semCam=false,carros=[],c=null,tela='home',aba='patio',busca='',dataF='',soNova=false,mostra=60;
 const falha=()=>toast('Não consegui salvar. Verifique o espaço livre do celular.');
 const salva=()=>{const k=c;return put('carros',k.id,JSON.parse(JSON.stringify(k))).catch(falha)};
 const salvaCfg=()=>put('cfg','cfg',{...cfg}).catch(falha);
@@ -134,7 +134,7 @@ const mapa=(k,vivo)=>`<svg class="map" viewBox="0 0 300 440" role="group" aria-l
 <text x="150" y="28">Frente</text><text x="150" y="423">Traseira</text>${k.avarias.map((a,i)=>`<g class="m ${a.nova?'n':''}" transform="translate(${+a.x} ${+a.y})"><circle r="14"/><text y="5">${i+1}</text></g>`).join('')}</svg>`;
 const listaAv=(k,edita)=>k.avarias.map((a,i)=>{const tem=k.fotos.includes('v-'+a.id),e=edita&&(tela==='receber'||a.nova);
 return `<div class="av"><span class="num ${a.nova?'n':''}">${i+1}</span><p><b>${esc(a.tipo)}</b><br>${esc(a.z)}${a.nova?' <span class="bad">nova</span>':''}</p>${tem?`<button class="mini" data-a="zoom" data-k="v-${esc(a.id)}" aria-label="Ver foto da avaria"><img alt="" data-f="v-${esc(a.id)}"></button>`:e?`<label class="mini" aria-label="Foto de perto">${ic('cam')}<input type="file" accept="image/*" capture="environment" data-foto="v-${esc(a.id)}" aria-label="Foto de perto da avaria ${i+1}"></label>`:''}${e?`<button class="mini" data-a="tira" data-k="${esc(a.id)}" aria-label="Apagar avaria ${i+1}">${ic('x')}</button>`:''}</div>`}).join('');
-const tile=(k,nome,prox)=>{const tem=c.fotos.includes(k);return `<label class="ph ${tem?'has':prox?'next':''}">${tem?`<em>${nome}. Toque para refazer</em><img alt="${nome}" data-f="${k}">`:ic('cam')+nome}<input type="file" accept="image/*" capture="environment" data-foto="${k}" aria-label="Fotografar ${nome}"></label>`};
+const tile=(k,nome,prox)=>{const tem=c.fotos.includes(k);if(!semCam)return `<button class="ph ${tem?'has':prox?'next':''}" data-a="guiada" data-k="${k[0]}" data-i="${k.slice(2)}" aria-label="${tem?'Refazer':'Fotografar'} ${nome}">${tem?`<em>${nome}. Toque para refazer</em><img alt="${nome}" data-f="${k}">`:ic('cam')+nome}</button>`;return `<label class="ph ${tem?'has':prox?'next':''}">${tem?`<em>${nome}. Toque para refazer</em><img alt="${nome}" data-f="${k}">`:ic('cam')+nome}<input type="file" accept="image/*" capture="environment" data-foto="${k}" aria-label="Fotografar ${nome}"></label>`};
 const ver=(k,nome)=>c.fotos.includes(k)?`<button class="ph has" data-a="zoom" data-k="${k}"><em>${nome}</em><img alt="${nome}" data-f="${k}"></button>`:`<div class="ph">${nome}<br><span class="soft">sem foto</span></div>`;
 
 /* ---------- telas ---------- */
@@ -152,7 +152,7 @@ if(p===1)h+=`<h1>Qual é a placa?</h1>${c.fotos.includes('a-placa')?`<button cla
 <div class="g"><b>Cor</b><div class="chips">${CORES.map(x=>`<button class="b" data-a="cor" data-k="${x}" aria-pressed="${c.cor===x}">${x}</button>`).join('')}</div></div>
 <label class="f">Número do ticket<input class="in" id="ticket" data-c="ticket" inputmode="numeric" autocomplete="off" value="${esc(c.ticket)}"></label><button class="b go" data-a="p2">Ir para as fotos</button><button class="b txt" data-a="descarta">Descartar cadastro</button>`;
 if(p===2){const f=CANTOS.findIndex(([k])=>!c.fotos.includes('a-'+k)),q=CANTOS.filter(([k])=>c.fotos.includes('a-'+k)).length;
-h+=`<div><h1>Fotos dos 4 cantos</h1><p class="soft">${q<4?`${q===3?"Falta 1":"Faltam "+(4-q)}. Toque no botão e vá dando a volta no carro.`:'Os quatro cantos estão prontos.'}</p></div>${q<4?`<button class="b go" data-a="guiada" data-k="a">${ic('cam')}${q?'Continuar as fotos':'Começar as fotos'}</button>`:''}<div class="two">${CANTOS.map(([k,n],i)=>tile('a-'+k,n,i===f)).join('')}</div>
+h+=`<div><h1>Fotos dos 4 cantos</h1><p class="soft">${q<4?`${q===3?"Falta 1":"Faltam "+(4-q)}. ${semCam?'Toque no quadro laranja.':'A câmera segue sozinha de um canto para o outro.'}`:'Os quatro cantos estão prontos.'}</p></div>${q<4&&!semCam?`<button class="b go" data-a="guiada" data-k="a">${ic('cam')}${q?'Continuar as fotos':'Começar as fotos'}</button>`:''}<div class="two">${CANTOS.map(([k,n],i)=>tile('a-'+k,n,i===f)).join('')}</div>
 <h2>Painel do carro</h2><div class="two">${tile('a-painel','Foto do painel',f<0)}<label class="f" style="align-content:center">Quilometragem<input class="in" id="km" data-c="km" inputmode="numeric" autocomplete="off" placeholder="Ex.: 45210" value="${esc(c.km)}"></label></div>
 ${q<4?`<button class="b" data-a="p3" data-falta="1">Seguir sem todas as fotos</button>`:`<button class="b go" data-a="p3">Ir para as avarias</button>`}`}
 if(p===3){const ant=carros.filter(k=>k!==c&&k.placa===c.placa&&k.status!=='rascunho'&&k.avarias.length).sort((a,b)=>b.entrada-a.entrada)[0];
@@ -171,7 +171,7 @@ ${c.status==='patio'?`<button class="b go" data-a="devolver">Devolver carro</but
 ${c.fotos.some(f=>f[0]==='d')?`<h2>Fotos da devolução</h2><div class="two">${CANTOS.map(([k,n])=>ver('d-'+k,n)).join('')}</div>`:''}
 <h2>Recibo do cliente</h2><a class="b" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(txt)}">${ic('zap')}Enviar pelo WhatsApp</a><button class="b" data-a="copia">${ic('copy')}Copiar recibo</button>`},
 devolver(){const n=novas(c);return `<div class="row" style="flex-wrap:wrap">${placa(c.placa)}<div><h2>${esc(c.modelo)}</h2><p class="soft">Local: ${esc(c.vaga||'não informado')}</p></div></div>
-<div><h1>Compare o carro</h1><p class="soft">Toque na foto da chegada para ampliar. A foto de agora é opcional.</p></div><button class="b" data-a="guiada" data-k="d">${ic('cam')}Fotografar os 4 cantos</button>${CANTOS.map(([k,n])=>`<section class="g"><h2>${n}</h2><div class="two">${ver('a-'+k,'Chegada')}${tile('d-'+k,'Agora')}</div></section>`).join('')}
+<div><h1>Compare o carro</h1><p class="soft">Toque na foto da chegada para ampliar. A foto de agora é opcional.</p></div>${!semCam&&CANTOS.some(([k])=>!c.fotos.includes('d-'+k))?`<button class="b" data-a="guiada" data-k="d">${ic('cam')}Fotografar os 4 cantos</button>`:''}${CANTOS.map(([k,n])=>`<section class="g"><h2>${n}</h2><div class="two">${ver('a-'+k,'Chegada')}${tile('d-'+k,'Agora')}</div></section>`).join('')}
 <div><h2>Apareceu avaria nova?</h2><p class="soft">Toque no desenho para marcar. As laranjas já vieram com o carro.</p></div>${mapa(c,1)}<div class="g">${listaAv(c,1)}</div><p class="soft">Devolvido por ${esc(eu.nome)}</p>
 <button class="b go" data-a="entrega">${n?`Entregar com ${qtd(n,'avaria')} nova${n>1?'s':''}`:ic('ok')+'Tudo certo, entregar'}</button>`},
 cfg(){const g=eu.papel==='gerente';return `<h1>Ajustes</h1>${ONLINE?`<div class="nota g"><b>${esc(eu.nome)}</b><span id="est">${estado()}</span>${erroEnvio?`<span class="bad">${esc(erroEnvio)}</span>`:''}<button class="b" style="background:var(--bg)" data-a="sair">Sair deste celular</button></div>`:''}
@@ -275,10 +275,11 @@ $('ajz').oninput=e=>{aj.z=+e.target.value;des()};v.onpointerdown=e=>{p=[e.client
 const carro3=(tras,vira)=>{const p=tras?'M30 122L160 132L190 122L76 112ZM76 112L190 122L250 62L152 56ZM152 56L250 62L345 66L262 52ZM160 132L190 122L250 62L345 66L384 112L386 180L364 190M324 196L232 214M180 226L160 236L34 214L30 122M160 132V236M206 118L256 72L336 76L362 108ZM288 74L290 112M40 134H62V164H40ZM130 142H152V174H130ZM74 176L120 180V196L74 191Z':'M30 134L160 146L232 114L112 104ZM112 104L232 114L268 64L168 58ZM168 58L268 64L350 70L276 54ZM160 146L232 114L268 64L350 70L380 112L386 180L364 190M324 196L232 214M180 226L160 238L34 218L30 134M160 146V238M244 112L274 74L342 78L364 108ZM304 76L306 110M38 150L66 153V170L38 166ZM126 160L154 163V181L126 177ZM74 192L120 197V212L74 207Z';
 return `<svg viewBox="0 0 400 300" aria-hidden="true"><g transform="${vira?'translate(400 18) scale(-1 1)':'translate(0 18)'}"><path d="${p}"/><ellipse cx="206" cy="212" rx="24" ry="33"/><ellipse cx="344" cy="188" rx="19" ry="28"/></g></svg>`};
 const VOLTA=[['fe','Frente esquerda',()=>carro3(0,0)],['fd','Frente direita',()=>carro3(0,1)],['td','Traseira direita',()=>carro3(1,0)],['te','Traseira esquerda',()=>carro3(1,1)],['painel','Painel, com a quilometragem',()=>'<svg viewBox="0 0 400 300" aria-hidden="true"><path d="M40 220V130Q40 80 110 80H290Q360 80 360 130V220Z"/><circle cx="125" cy="150" r="46"/><circle cx="275" cy="150" r="46"/><path d="M178 180H222V204H178ZM125 150L150 124M275 150L254 122"/></svg>']];
-let modo='placa',gi=0,gp='a',gfila=[];
-const proximo=de=>{for(let i=de;i<(gp==='a'?5:4);i++)if(!c.fotos.includes(gp+'-'+VOLTA[i][0]))return i;return -1};
-const mostraGuia=async()=>{const [k,n,d]=VOLTA[gi];$('camt').innerHTML=`${n}<small>${gp==='d'?'Repita o ângulo da foto da chegada':k==='painel'?'':'Encaixe o carro no desenho'}</small>`;$('pula').hidden=false;const g=$('guia');g.innerHTML=d();if(gp==='d'){const i=gi,v=await foto(c,'a-'+k);if(v&&gi===i&&modo==='guia'){const m=new Image;m.alt='';poe(m,v);g.innerHTML='';g.append(m)}}};
-const segue=()=>{const i=proximo(gi+1);if(i<0){$('cam').close();return}gi=i;mostraGuia()};
+let modo='placa',gi=0,gp='a',gfila=[],vistas=new Set,so1=false;
+const falta=i=>!vistas.has(i)&&!c.fotos.includes(gp+'-'+VOLTA[i][0]),total=()=>gp==='a'?5:4;
+const proximo=de=>{for(let n=0;n<total();n++){const i=(de+n)%total();if(falta(i))return i}return -1};
+const mostraGuia=async()=>{const [k,n,d]=VOLTA[gi];$('camt').innerHTML=`${gi<4&&!so1?`${gi+1} de 4: `:''}${n}<small>${gp==='d'?'Repita o ângulo da foto da chegada':k==='painel'?'':vistas.size&&!so1?'Siga pela sua esquerda, dando a volta no carro':'Encaixe o carro no desenho'}</small>`;$('pula').hidden=false;const g=$('guia');g.innerHTML=d();if(gp==='d'){const i=gi,v=await foto(c,'a-'+k);if(v&&gi===i&&modo==='guia'){const m=new Image;m.alt='';poe(m,v);g.innerHTML='';g.append(m)}}};
+const segue=()=>{vistas.add(gi);const i=so1?-1:proximo(gi+1);if(i<0){$('cam').close();return}gi=i;mostraGuia()};
 const recorta=(el,max)=>{const v=$('vid'),m=el.getBoundingClientRect(),r=v.getBoundingClientRect(),e=Math.max(r.width/v.videoWidth,r.height/v.videoHeight),ox=(r.width-v.videoWidth*e)/2,oy=(r.height-v.videoHeight*e)/2,k=document.createElement('canvas'),w=m.width/e,h=m.height/e;k.width=Math.min(max,Math.round(w));k.height=Math.round(k.width*h/w);k.getContext('2d').drawImage(v,(m.left-r.left-ox)/e,(m.top-r.top-oy)/e,w,h,0,0,k.width,k.height);return k};
 const ligaCam=async()=>{const f=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:1920},height:{ideal:1080}}});if(!c||tela!=='receber'&&tela!=='devolver'){f.getTracks().forEach(t=>t.stop());return false}
 fluxo=f;$('vid').srcObject=f;$('mol').hidden=modo!=='placa';$('guia').hidden=modo!=='guia';$('pula').hidden=modo!=='guia';$('cam').showModal();$('vid').play().catch(()=>{});let l=false;try{l=!!f.getVideoTracks()[0].getCapabilities?.().torch}catch{}$('luz').hidden=!l;$('luz').dataset.on='';return true};
@@ -335,6 +336,7 @@ const marca=(z,x,y)=>{ponto={z:z.dataset.z,x,y};dlg.innerHTML=`<div class="g"><h
 app.addEventListener('click',e=>{const z=e.target.closest('.z');if(!z||tela==='carro')return;const s=z.ownerSVGElement,p=new DOMPoint(e.clientX,e.clientY).matrixTransform(s.getScreenCTM().inverse());marca(z,Math.round(p.x),Math.round(p.y))});
 app.addEventListener('keydown',e=>{const z=e.target.closest?.('.z');if(!z||!['Enter',' '].includes(e.key))return;e.preventDefault();const b=z.getBBox();marca(z,b.x+b.width/2,b.y+b.height/2)});
 const pergunta=(t,s,sim)=>{dlg.innerHTML=`<div class="g"><h2>${esc(t)}</h2><button class="b go" data-a="sim">${esc(s)}</button><button class="b" data-a="fecha">Voltar</button></div>`;dlg.showModal();A.sim=()=>{dlg.close();sim()}};
+const irFotos=async()=>{await passo(2);if(!semCam&&CANTOS.some(([k])=>!c.fotos.includes('a-'+k)))A.guiada({k:'a'})};
 const passo=async n=>{c.passo=n;await salva();pinta(1)};
 
 /* ---------- ações ---------- */
@@ -354,13 +356,13 @@ volta(){if(tela==='receber'&&c.passo>1)return passo(c.passo===4?(c.avarias.lengt
 if(tela==='receber'&&!c.placa&&!c.modelo&&!c.fotos.length)apaga(c).then(()=>{c=null;vai('home')});else{c=null;vai('home')}},
 cor(d,b){c.cor=d.k;salva();app.querySelectorAll('[data-a=cor]').forEach(x=>x.setAttribute('aria-pressed',x===b))},
 p2(){if(c.placa.length<5){toast('Digite a placa do carro.');$('placa').focus();return}
-if(carros.some(k=>k!==c&&k.status==='patio'&&k.placa===c.placa))return pergunta('Essa placa já está no pátio. Receber de novo?','Receber mesmo assim',()=>passo(2));
-if(!/^[A-Z]{3}\d[A-Z0-9]\d\d$/.test(c.placa))return pergunta(`A placa ${c.placa} está certa?`,'Está certa',()=>passo(2));passo(2)},
+if(carros.some(k=>k!==c&&k.status==='patio'&&k.placa===c.placa))return pergunta('Essa placa já está no pátio. Receber de novo?','Receber mesmo assim',()=>irFotos());
+if(!/^[A-Z]{3}\d[A-Z0-9]\d\d$/.test(c.placa))return pergunta(`A placa ${c.placa} está certa?`,'Está certa',()=>irFotos());irFotos()},
 p3(d){d.falta?pergunta('Sem as fotos fica difícil provar uma avaria depois. Seguir assim?','Seguir sem as fotos',()=>passo(3)):passo(3)},
 p4(){passo(4)},pass(){passo(c.ciencia?4:3.5)},limpaass(){ligaAss()},
 async assinou(){if(!riscou)return toast('Peça para o cliente assinar no quadro.');const v=$('ass'),k=document.createElement('canvas');k.width=800;k.height=400;k.getContext('2d').drawImage(v,0,0,800,400);await grava(c,'a-assin',await carimba(k));c.ciencia='assinou';passo(4)},
 async recusou(){await anulaAss();c.ciencia='recusou';passo(4)},
-async guiada(d){gp=d.k;modo='guia';gfila=[];gi=proximo(0);if(gi<0)gi=0;try{if(await ligaCam())mostraGuia()}catch{toast('A câmera ao vivo não abriu aqui. Toque em cada quadro para fotografar.')}},pula(){segue()},
+async guiada(d){gp=d.k;modo='guia';gfila=[];vistas=new Set;const n=d.i?VOLTA.findIndex(v=>v[0]===d.i):-1;so1=n>=0&&!falta(n);gi=n>=0?n:proximo(0);if(gi<0)return;try{if(await ligaCam())mostraGuia()}catch{semCam=true;pinta();toast('A câmera ao vivo não abriu. Toque no quadro laranja para fotografar.')}},pula(){segue()},
 async guarda(){if(c.status!=='rascunho')return;const k=c;k.recebeu=eu.nome;await selar(k);k.status='patio';k.entrada=Date.now();await salva();toast('Carro guardado');aba='patio';vai('carro');sinc()},
 descarta(){pergunta('Descartar este cadastro?','Descartar',async()=>{await apaga(c);c=null;vai('home')})},
 async tipo(d){dlg.close();await anulaAss();c.avarias.push({id:Date.now().toString(36),...ponto,tipo:d.k,nova:tela==='devolver'});await salva();pinta()},
