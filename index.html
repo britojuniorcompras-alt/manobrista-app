@@ -73,12 +73,16 @@ dialog{border:0;border-radius:26px;background:var(--bg);color:var(--ink);width:m
 .lupa{position:relative}.lupa svg{position:absolute;left:16px;top:16px;pointer-events:none}.lupa .in{padding-left:54px}
 .dia{font-size:18px;margin-top:8px}.barra{height:14px;border-radius:7px;background:var(--card);overflow:hidden}.barra i{display:block;height:100%;background:var(--go);min-width:4px}
 .pfoto{display:block;width:100%;border:0;padding:0;border-radius:16px;overflow:hidden;background:var(--card)}.pfoto img{display:block;width:100%;min-height:60px}
+#pick{width:100%;max-width:100%;height:100%;max-height:100%;border-radius:0;padding:12px 14px 0;margin:0}#pick[open]{display:flex;flex-direction:column;gap:12px}
+#pick .sug{flex:1;overflow-y:auto;align-content:start;padding-bottom:55vh}#pick .sug .b{min-height:52px;padding-block:8px;flex-wrap:wrap;gap:2px 8px}
+.mod{display:flex;align-items:center;gap:12px;text-align:left}.mod span{flex:1;line-height:1.2}.mod i{font-style:normal;color:var(--soft)}
 [hidden]{display:none!important}
 </style>
 <header><div><button id="bk" data-a="volta" aria-label="Voltar" hidden><svg class="i" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><p><img src="logo.png" alt="a bela Sintra" width="800" height="406"><span id="sub">Manobrista</span></p><button id="cg" data-a="cfg" aria-label="Ajustes"><svg class="i" viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2.4"/><circle cx="8" cy="17" r="2.4"/></svg></button></div></header>
 <div id="aviso" hidden>Este navegador não está salvando os dados. Não use a navegação anônima.</div>
 <main id="app"></main>
 <dialog id="dlg"></dialog>
+<dialog id="pick" aria-label="Buscar modelo"><div class="row"><div class="lupa" style="flex:1"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5"/></svg><input class="in" id="qm" type="text" enterkeyhint="done" placeholder="Qual é o carro?" aria-label="Buscar modelo" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false"></div><button class="b" data-a="fechamod" style="width:auto;min-height:58px;font-size:17px">Fechar</button></div><div class="sug" id="sug"></div></dialog>
 <dialog id="zoom"><img id="zi" alt="Foto ampliada"><button class="b" data-a="fechazoom">Fechar</button></dialog>
 <dialog id="cam" aria-label="Câmera"><video id="vid" playsinline muted autoplay></video><div id="mol"></div><div id="guia" hidden></div><p id="camt"></p><div class="ct"><button class="b" data-a="fechacam">Sair</button><button id="tiro" data-a="tiro" aria-label="Tirar foto"></button><div><button class="b" id="pula" data-a="pula" hidden>Pular</button><button class="b" id="luz" data-a="luz" hidden>Luz</button></div></div></dialog>
 <input type="file" id="pfile" accept="image/*" capture="environment" hidden>
@@ -144,7 +148,7 @@ ${R.length?`<section class="g"><h2>Cadastro pela metade</h2>${R.map(k=>`<button 
 ${aba==='hist'?`<div class="two" style="align-items:end"><label class="f">Dia<input class="in" style="font-size:16px;padding:12px 8px 12px 12px" id="dataf" type="date" value="${dataF}"></label><button class="b" data-a="sonova" aria-pressed="${soNova}" style="min-height:58px;font-size:17px;${soNova?'background:var(--ink);color:var(--bg)':''}">Só avaria nova</button></div>`:''}<div class="g" id="lista">${lista()}</div>`},
 receber(){const p=c.passo,nome=['O carro','Fotos','Avarias','Guardar'][p-1];let h=`<div class="st" aria-hidden="true">${[1,2,3,4].map(i=>`<i class="${i<=p?'on':''}"></i>`).join('')}</div>`;
 if(p===1)h+=`<h1>Qual é a placa?</h1>${c.fotos.includes('a-placa')?`<button class="pfoto" data-a="zoom" data-k="a-placa"><img alt="Foto da placa" data-f="a-placa"></button>`:''}<button class="b ${c.placa?'':'go'}" data-a="camplaca">${ic('cam')}${c.fotos.includes('a-placa')?'Fotografar de novo':'Fotografar placa'}</button><label class="pl big"><i>BRASIL</i><input id="placa" data-c="placa" maxlength="8" placeholder="ABC1D23" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Placa" value="${esc(c.placa)}"></label>
-<label class="f">Marca e modelo<span class="lupa">${ic('lupa')}<input class="in" id="modelo" data-c="modelo" placeholder="Ex.: x5, evoq, c180" autocomplete="off" autocorrect="off" spellcheck="false" value="${esc(c.modelo)}"></span></label><div class="sug" id="sug" hidden></div>
+<div class="f"><b>Marca e modelo</b><button class="in mod" id="modelo" data-a="abremod">${ic('lupa')}<span>${c.modelo?esc(c.modelo):'<i>Toque para buscar</i>'}</span></button></div>
 <div class="g"><b>Cor</b><div class="chips">${CORES.map(x=>`<button class="b" data-a="cor" data-k="${x}" aria-pressed="${c.cor===x}">${x}</button>`).join('')}</div></div>
 <label class="f">Número do ticket<input class="in" id="ticket" data-c="ticket" inputmode="numeric" autocomplete="off" value="${esc(c.ticket)}"></label><button class="b go" data-a="p2">Ir para as fotos</button><button class="b txt" data-a="descarta">Descartar cadastro</button>`;
 if(p===2){const f=CANTOS.findIndex(([k])=>!c.fotos.includes('a-'+k)),q=CANTOS.filter(([k])=>c.fotos.includes('a-'+k)).length;
@@ -183,13 +187,14 @@ q=q.replace(/\b(\d{1,2})[\/.-](\d{1,2})(?:[\/.-](\d{2,4}))?\b/,(_,a,b,y)=>{const
 let L=carros.filter(k=>aba==='hist'?k.status!=='rascunho':k.status==='patio');if(d)L=L.filter(k=>iso(k.entrada)===d||k.saida&&iso(k.saida)===d);if(aba==='hist'&&soNova)L=L.filter(novas);
 if(q.trim())L=L.filter(k=>{const m=carroBusca(k);return String(k.ticket)===q.trim()||nota(m,q)>0});
 L.sort((a,b)=>b.entrada-a.entrada);const tot=L.length;L=L.slice(0,mostra);let ant='';
-return (aba==='hist'&&tot&&(q.trim()||d||soNova)?`<p class="soft">${tot===1?'1 carro encontrado':tot+' carros encontrados'}</p>`:'')+L.map(k=>{const x=new Date(k.entrada).toLocaleDateString('pt-BR',{weekday:'long',day:'2-digit',month:'2-digit'}),h=aba==='hist'&&x!==ant?`<h2 class="dia">${x[0].toUpperCase()+x.slice(1)}</h2>`:'';ant=x;return h+cartao(k)}).join('')+(tot>mostra?'<button class="b" data-a="mais">Mostrar mais</button>':'')||`<p class="soft">${q.trim()||d||soNova?'Nenhum carro com essa busca.':aba==='patio'?'Nenhum carro no pátio agora.':'O histórico está vazio.'}</p>`};
+return (aba==='hist'&&tot&&(q.trim()||d||soNova)?`<p class="soft">${tot===1?'1 carro encontrado':tot+' carros encontrados'}</p>`:'')+L.map(k=>{const x=new Date(k.entrada).toLocaleDateString('pt-BR',{weekday:'long',day:'2-digit',month:'2-digit'}),h=aba==='hist'&&x!==ant?`<h2 class="dia">${x[0].toUpperCase()+x.slice(1)}</h2>`:'';ant=x;return h+cartao(k)}).join('')+(tot>mostra?'<button class="b" data-a="mais">Mostrar mais</button>':'')||(aba==='patio'&&q.trim()?preve(q):'')||`<p class="soft">${q.trim()||d||soNova?'Nenhum carro com essa busca.':aba==='patio'?'Nenhum carro no pátio agora.':'O histórico está vazio.'}</p>`};
 /* ---------- busca inteligente de modelos ---------- */
 const norm=t=>String(t).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 const junta=t=>norm(t).replace(/[^a-z0-9]/g,'');
 const pal=t=>norm(t).replace(/[^a-z0-9+]+/g,' ').trim().split(' ').filter(Boolean);
 const indexa=(nome,marca,modelo,ape)=>{const m=pal(modelo),b=pal(marca);return {nome,marca,modelo,b,m,ape:pal(ape),jm:junta(modelo),jt:junta(marca)+junta(modelo),ini:m.map(x=>/\d/.test(x)?x:x[0]).join(''),inb:b.map(x=>x[0]).join('')}};
-const CAT=self.MODELOS.trim().split('\n').flatMap(l=>{const [m,a,x]=l.split('|');const M=x.split(';'),n={};M.forEach(y=>{const f=y.split(' ')[0];n[f]=(n[f]||0)+1});const F=Object.keys(n).filter(f=>n[f]>1&&f.length>1&&!M.includes(f)&&!/^(Model|Tank|Maybach|Wey|Town|SL|EX|EV|Classe)$/.test(f)).map(f=>f==='Range'?'Range Rover':f);return [...F,...M].map(y=>indexa(m+' '+y,m,y,a))});
+const CAT=self.MODELOS.trim().split('\n').flatMap(l=>{const [m,a,x]=l.split('|');const M=x.split(';'),n={};M.forEach(y=>{const f=y.split(' ')[0];n[f]=(n[f]||0)+1});const F=Object.keys(n).filter(f=>n[f]>1&&f.length>1&&!M.includes(f)&&!/^(Model|Tank|Maybach|Wey|Town|SL|EX|EV|Classe|Série|Grand|Grande|Santa|Gran|New|Space|Land|AMG|Uni|John|Silver|Shelby|IM|Type|Mazda|One)$/.test(f)).map(f=>f==='Range'?'Range Rover':f);return [...F,...M].map(y=>indexa(m+' '+y,m,y,a))});
+const POP=new Set((self.MAISVENDIDOS||'').split(';').map(junta));CAT.forEach(x=>x.pop=POP.has(junta(x.nome))?7:0);
 const cb=new Map,carroBusca=k=>{const t=[k.modelo,k.cor,k.placa].join('|');let r=cb.get(t);if(!r){const p=CAT.find(x=>x.nome===k.modelo);r=p?indexa(p.nome,p.marca,p.modelo,p.ape.join(' ')+' '+k.cor+' '+k.placa):indexa(k.modelo,'',k.modelo,k.cor+' '+k.placa);cb.set(t,r)}return r};
 const quase=(a,b)=>{if(Math.abs(a.length-b.length)>1)return false;let i=0,j=0,e=0;while(i<a.length&&j<b.length){if(a[i]===b[j]){i++;j++;continue}if(++e>1)return false;if(a.length===b.length&&a[i]===b[j+1]&&a[i+1]===b[j]){i+=2;j+=2}else if(a.length>b.length)i++;else if(a.length<b.length)j++;else{i++;j++}}return e+(a.length-i)+(b.length-j)<=1};
 const nota=(x,q)=>{const T=pal(q),J=junta(q);if(!J)return 0;let s=0;
@@ -197,7 +202,8 @@ if(x.jm===J)s=120;else if(x.jm.startsWith(J))s=90;else if(x.jt.startsWith(J))s=8
 let p=0;for(const t of T){const jt=junta(t);let v=0;
 if(x.m.includes(t))v=30;else if(x.b.includes(t)||x.ape.includes(t))v=26;else if(x.m.some(w=>w.startsWith(t)))v=22;else if(x.b.some(w=>w.startsWith(t)))v=20;else if(jt.length>1&&x.jm.startsWith(jt))v=20;else if(jt.length>1&&(x.ini.startsWith(jt)||x.inb+x.ini===jt))v=16;else if(jt.length>2&&(x.jm.includes(jt)||x.ape.some(w=>w.startsWith(jt))))v=12;else if(jt.length>3&&!/\d/.test(jt)&&[...x.m,...x.b,...x.ape].some(w=>quase(jt,w)||w.length>jt.length&&quase(jt,w.slice(0,jt.length))))v=8;
 if(!v){p=0;break}p+=v}
-return Math.max(s,p?p/T.length+30:0)};
+s=Math.max(s,p?p/T.length+30:0);return s&&s+(x.pop||0)};
+const preve=q=>{const L=CAT.map((x,i)=>({x,s:nota(x,q),i})).filter(o=>o.s>0).sort((a,b)=>b.s-a.s||a.i-b.i).slice(0,5);return L.length?`<p class="soft">Não está no pátio. Toque para receber:</p><div class="sug">${L.map(o=>`<button class="b" data-a="novo" data-k="${esc(o.x.nome)}"><span>${esc(o.x.marca)}</span>${esc(o.x.modelo)}</button>`).join('')}</div>`:''};
 const usados=()=>{const u={};carros.forEach(k=>{if(k.modelo&&k!==c)u[k.modelo]=(u[k.modelo]||0)+1});return u};
 const sugere=q=>{const u=usados(),n=junta(q);let L;if(!n)L=Object.entries(u).sort((a,b)=>b[1]-a[1]).slice(0,5).map(([k])=>({nome:k}));
 else{const cat=new Set(CAT.map(x=>x.nome));L=[...CAT,...Object.keys(u).filter(k=>!cat.has(k)).map(k=>indexa(k,'',k,''))].map((x,i)=>({x,s:nota(x,q),i})).filter(o=>o.s>0).sort((a,b)=>(b.s+Math.min(9,u[b.x.nome]||0)*2)-(a.s+Math.min(9,u[a.x.nome]||0)*2)||a.i-b.i).slice(0,6).map(o=>o.x)}
@@ -225,27 +231,39 @@ const carimba=k=>{const x=k.getContext('2d'),w=k.width,h=k.height,s=Math.round(M
 const comprime=f=>new Promise((ok,no)=>{const u=URL.createObjectURL(f),g=new Image;g.onerror=()=>{URL.revokeObjectURL(u);no()};g.onload=()=>{const e=Math.min(1,1024/Math.max(g.naturalWidth,g.naturalHeight)),k=document.createElement('canvas'),w=k.width=Math.round(g.naturalWidth*e),h=k.height=Math.round(g.naturalHeight*e),x=k.getContext('2d');x.drawImage(g,0,0,w,h);URL.revokeObjectURL(u);carimba(k).then(ok,no)};g.src=u});
 app.addEventListener('change',async e=>{const t=e.target;if(!t.dataset.foto||!t.files[0])return;const k=c,n=t.dataset.foto;toast('Salvando a foto');try{const d=await comprime(t.files[0]);await grava(k,n,d);$('toast').hidden=true;if(c===k)pinta()}catch{toast('Não consegui salvar essa foto. Tente de novo.')}});
 app.addEventListener('input',e=>{const t=e.target;if(t.id==='busca'||t.id==='dataf'){if(t.id==='busca')busca=t.value;else dataF=t.value;mostra=60;$('lista').innerHTML=lista();return}
-const k=t.dataset.c;if(!k)return;if(k==='placa'){t.value=t.value.toUpperCase().replace(/[^A-Z0-9]/g,'');const a=carros.filter(x=>x!==c&&x.placa===t.value&&t.value.length>4&&x.modelo).pop();if(a&&!c.modelo){c.modelo=a.modelo;c.cor=a.cor;$('modelo').value=a.modelo;app.querySelectorAll('[data-a=cor]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===a.cor))}}
-if(k==='modelo'){const g=$('sug');g.hidden=false;g.innerHTML=sugere(t.value)}
+const k=t.dataset.c;if(!k)return;if(k==='placa'){t.value=t.value.toUpperCase().replace(/[^A-Z0-9]/g,'');const a=carros.filter(x=>x!==c&&x.placa===t.value&&t.value.length>4&&x.modelo).pop();if(a&&!c.modelo){c.modelo=a.modelo;c.cor=a.cor;$('modelo').lastChild.textContent=a.modelo;app.querySelectorAll('[data-a=cor]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===a.cor))}}
 if(k==='km')t.value=t.value.replace(/\D/g,'');c[k]=t.value.trim();salva()});
 
-app.addEventListener('focusin',e=>{if(e.target.id==='modelo'){const g=$('sug');g.innerHTML=sugere(e.target.value);g.hidden=!g.innerHTML}});
+/* busca do modelo em tela cheia: campo no alto e lista logo abaixo, acima do teclado */
+const listaMod=()=>{$('sug').innerHTML=sugere($('qm').value)||'<p class="soft">Digite a marca, o modelo ou uma abreviação. Ex.: x5, evoq, c180.</p>';$('sug').scrollTop=0};
+$('qm').addEventListener('input',listaMod);
+$('qm').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();if($('qm').value.trim())$('sug').querySelector('.b')?.click()}});
 
 /* ---------- câmera e leitura da placa ---------- */
-let fluxo=null,leitor=null;
+let fluxo=null,leitor=null,pedidos=new Map,nped=0;
 const script=u=>new Promise((ok,no)=>{const e=document.createElement('script');e.src=u;e.onload=ok;e.onerror=no;document.head.append(e)});
-const preparaLeitor=()=>leitor??=(async()=>{await script('ocr/tesseract.min.js');await script('ocr/dados.js');await script('ocr/dados-b.js');const d=Uint8Array.from(atob(self.OCR_DADOS),x=>x.charCodeAt());self.OCR_DADOS=null;const u=f=>new URL('ocr/'+f,document.baseURI).href,w=await Tesseract.createWorker([{code:'eng',data:d}],1,{workerPath:u('worker.min.js'),corePath:u('core.js'),workerBlobURL:false,cacheMethod:'none'});await w.setParameters({tessedit_char_whitelist:'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789',tessedit_pageseg_mode:'7'});return w})().catch(e=>{leitor=null;throw e});
-const LET={0:'O',1:'I',2:'Z',4:'A',5:'S',6:'G',7:'T',8:'B'},NUM={O:'0',Q:'0',D:'0',I:'1',L:'1',Z:'2',A:'4',S:'5',G:'6',T:'7',B:'8'};
-const acerta=t=>{t=t.toUpperCase().replace(/[^A-Z0-9]/g,'');let m=null;for(let i=0;i+7<=t.length;i++){let p='',e=0;for(let j=0;j<7;j++){let x=t[i+j];if(j<3&&/\d/.test(x)){x=LET[x]||'';e++}else if((j===3||j>4)&&/[A-Z]/.test(x)){x=NUM[x]||'';e++}if(!x)e=9;p+=x}if(e<4&&(!m||e<m.e))m={p,e}}return m};
-const recorte=(k,y0,y1,modo)=>{const h=k.height*(y1-y0),W=640,H=Math.round(W*h/k.width),o=document.createElement('canvas');o.width=W+60;o.height=H+60;const x=o.getContext('2d',{willReadFrequently:true});x.fillStyle='#fff';x.fillRect(0,0,o.width,o.height);x.drawImage(k,0,k.height*y0,k.width,h,30,30,W,H);const I=x.getImageData(30,30,W,H),d=I.data,hist=new Uint32Array(256);for(let i=0;i<d.length;i+=4){const g=(d[i]*3+d[i+1]*6+d[i+2])/10|0;d[i]=g;hist[g]++}
-const n=W*H;let a=0,b=255,s=0;while((s+=hist[a])<n*.03)a++;s=0;while((s+=hist[b])<n*.1)b--;const f=255/Math.max(1,b-a);let lim=0;if(modo){let S=0,sb=0,wb=0,mx=0;for(let i=0;i<256;i++)S+=i*hist[i];for(let i=0;i<256;i++){wb+=hist[i];if(!wb||wb===n)continue;sb+=i*hist[i];const v=wb*(n-wb)*(sb/wb-(S-sb)/(n-wb))**2;if(v>mx){mx=v;lim=i}}}
-for(let i=0;i<d.length;i+=4){const v=modo?(d[i]>lim?255:0):Math.max(0,Math.min(255,(d[i]-a)*f));d[i]=d[i+1]=d[i+2]=v}x.putImageData(I,30,30);return o};
-const lePlaca=async k=>{const w=await preparaLeitor();let m=null;for(const [a,b,t] of [[.27,.97,1],[.27,.97,0],[.2,1,1],[.33,.9,1],[0,1,1]]){const r=acerta((await w.recognize(recorte(k,a,b,t))).data.text);if(r&&(!m||r.e<m.e))m=r;if(m&&!m.e)break}return m&&m.p};
-const usaPlaca=async k=>{const alvo=c;toast('Lendo a placa');try{await grava(alvo,'a-placa',await bytes(k,.8))}catch{falha()}if(c===alvo&&tela==='receber'&&c.passo===1)pinta();let p=null;try{p=await Promise.race([lePlaca(k),new Promise(r=>setTimeout(r,25000))])}catch{}
-if(c!==alvo||tela!=='receber'||c.passo!==1)return;if(p){c.placa=p;const a=carros.filter(x=>x!==c&&x.placa===p&&x.modelo).pop();if(a&&!c.modelo){c.modelo=a.modelo;c.cor=a.cor}await salva();await pinta();toast(`Li ${p}. Confira com o carro.`)}else{toast('Não consegui ler. Digite a placa.');$('placa').focus()}};
+const pede=m=>new Promise((ok,no)=>{const id=++nped;pedidos.set(id,[ok,no]);leitor.postMessage({id,...m})});
+let pronto=null;
+const preparaLeitor=()=>pronto??=(()=>{leitor=new Worker('placa/leitor.js');leitor.onmessage=({data:d})=>{const p=pedidos.get(d.id);pedidos.delete(d.id);if(p)d.erro?p[1](new Error(d.erro)):p[0](d.r)};leitor.onerror=()=>{pedidos.forEach(p=>p[1](new Error('leitor')));pedidos.clear();pronto=null};return pede({}).catch(e=>{pronto=null;throw e})})();
+const tela2=(w,h)=>{const k=document.createElement('canvas');k.width=w;k.height=h;return k};
+const tc=tela2(256,256),tp=tela2(128,64);
+const pedaco=(k,x,y,w,h)=>{const t=tp.getContext('2d',{willReadFrequently:true});t.imageSmoothingQuality='high';t.fillStyle='#000';t.fillRect(0,0,128,64);t.drawImage(k,x,y,w,h,0,0,128,64);return t.getImageData(0,0,128,64).data};
+/* acha a placa na imagem e lê; devolve {p, conf, foto} ou null */
+const lePlaca=async k=>{await preparaLeitor();const e=Math.min(256/k.width,256/k.height),w=Math.round(k.width*e),h=Math.round(k.height*e),l=(256-w)>>1,t=(256-h)>>1,x=tc.getContext('2d',{willReadFrequently:true});x.imageSmoothingQuality='high';x.fillStyle='rgb(114,114,114)';x.fillRect(0,0,256,256);x.drawImage(k,l,t,w,h);
+const b=await pede({det:x.getImageData(0,0,256,256).data});if(!b||b[4]<.25)return null;
+const X=(b[0]-l)/e,Y=(b[1]-t)/e,A=(b[2]-b[0])/e,H=(b[3]-b[1])/e,rec=(mx,my)=>{const x0=Math.max(0,X-A*mx),y0=Math.max(0,Y-H*my);return [x0,y0,Math.min(k.width,X+A*(1+mx))-x0,Math.min(k.height,Y+H*(1+my))-y0]};
+const r=await pede({ler:[pedaco(k,...rec(.04,.08)),pedaco(k,...rec(0,.02)),pedaco(k,...rec(.08,.16))]});const c=rec(.15,.35),f=tela2(Math.min(800,Math.round(c[2])),1);f.height=Math.max(1,Math.round(f.width*c[3]/c[2]));f.getContext('2d').drawImage(k,...c,0,0,f.width,f.height);return {p:r[0],conf:r[1],foto:f}};
+const usaPlaca=async(k,res)=>{const alvo=c;if(!res){toast('Lendo a placa');try{res=await Promise.race([lePlaca(k),new Promise(r=>setTimeout(r,30000))])}catch{}}
+if(c!==alvo)return;try{await grava(alvo,'a-placa',await bytes(res?res.foto:k,.8))}catch{falha()}
+if(c!==alvo||tela!=='receber'||c.passo!==1)return;if(res&&res.conf>.35){const p=c.placa=res.p,a=carros.filter(x=>x!==c&&x.placa===p&&x.modelo).pop();if(a&&!c.modelo){c.modelo=a.modelo;c.cor=a.cor}await salva();await pinta();toast(res.conf>.8?`Placa ${p}`:`Li ${p}. Confira com o carro.`)}else{await pinta();toast('Não consegui ler. Digite a placa.');$('placa').focus()}};
+/* região da moldura com folga, para a placa não precisar encaixar certinho */
+const area2=()=>{const m=$('mol').getBoundingClientRect(),v=$('vid').getBoundingClientRect(),h=Math.min(v.height,m.height*2.4),t=Math.max(v.top,m.top+m.height/2-h/2);return {getBoundingClientRect:()=>({left:v.left,top:t,width:v.width,height:h})}};
+/* lê sozinho enquanto a câmera está aberta: duas leituras iguais e seguras fecham a foto */
+const aoVivo=async()=>{let ult='';const meu=fluxo;$('camt').innerHTML='Aponte para a placa<small>Preparando o leitor</small>';try{await preparaLeitor()}catch{if(fluxo===meu)$('camt').innerHTML='Encaixe a placa e toque no botão';return}if(fluxo===meu)$('camt').innerHTML='Aponte para a placa<small>A leitura é automática</small>';
+while(fluxo===meu&&modo==='placa'){if($('vid').videoWidth){try{const k=recorta(area2(),1100),r=await lePlaca(k);if(fluxo!==meu)return;if(r&&r.conf>.6){if(r.p===ult){try{navigator.vibrate?.(80)}catch{}$('cam').close();return usaPlaca(k,r)}ult=r.p;$('camt').innerHTML=`${esc(r.p)}<small>Segure firme</small>`}}catch{return}}await new Promise(r=>setTimeout(r,120))}};
 const paraCam=()=>{fluxo?.getTracks().forEach(t=>t.stop());fluxo=null;$('vid').srcObject=null};
 $('cam').addEventListener('close',paraCam);
-$('pfile').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const u=URL.createObjectURL(f),g=new Image;g.onerror=()=>toast('Não consegui abrir essa foto.');g.onload=()=>{const k=document.createElement('canvas'),q=Math.min(1,1600/g.naturalWidth);k.width=g.naturalWidth*q;k.height=g.naturalHeight*q;k.getContext('2d').drawImage(g,0,0,k.width,k.height);URL.revokeObjectURL(u);ajusta(k)};g.src=u;e.target.value=''});
+$('pfile').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const u=URL.createObjectURL(f),g=new Image;g.onerror=()=>toast('Não consegui abrir essa foto.');g.onload=()=>{const k=document.createElement('canvas'),q=Math.min(1,1600/g.naturalWidth);k.width=g.naturalWidth*q;k.height=g.naturalHeight*q;k.getContext('2d').drawImage(g,0,0,k.width,k.height);URL.revokeObjectURL(u);toast('Lendo a placa');lePlaca(k).catch(()=>null).then(r=>r&&r.conf>.35?usaPlaca(k,r):ajusta(k))};g.src=u;e.target.value=''});
 /* sem câmera ao vivo: a moldura aparece em cima da foto tirada, para arrastar e ampliar */
 let aj=null;
 const ajusta=k=>{aj={k,z:1,x:.5,y:.5};dlg.innerHTML=`<div class="g"><h2>Encaixe a placa na moldura</h2><canvas id="ajc" width="640" height="208" style="width:100%;border:4px solid #F3703A;border-radius:16px;touch-action:none;display:block"></canvas><p class="soft">Arraste a foto com o dedo.</p><label class="f">Aproximar<input type="range" id="ajz" min="1" max="6" step=".05" value="1" style="width:100%;height:44px;accent-color:#F3703A"></label><button class="b go" data-a="usaaj">${ic('ok')}Usar esta placa</button><button class="b txt" data-a="fecha">Cancelar</button></div>`;dlg.showModal();const v=$('ajc');let p=null;
@@ -321,13 +339,14 @@ const passo=async n=>{c.passo=n;await salva();pinta(1)};
 
 /* ---------- ações ---------- */
 const A={
-async novo(){preparaLeitor().catch(()=>{});const n=Math.max(0,...carros.filter(k=>new Date(k.entrada).toDateString()===new Date().toDateString()).map(k=>parseInt(k.ticket)||0));c={id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),status:'rascunho',passo:1,placa:'',modelo:'',cor:'',km:'',vaga:'',obs:'',ticket:String(n+1),avarias:[],fotos:[],avisou:false,recebeu:'',ciencia:'',devolveu:'',entrada:Date.now(),saida:0};carros.push(c);await salva();vai('receber')},
+async novo(d){preparaLeitor().catch(()=>{});const n=Math.max(0,...carros.filter(k=>new Date(k.entrada).toDateString()===new Date().toDateString()).map(k=>parseInt(k.ticket)||0));c={id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),status:'rascunho',passo:1,placa:'',modelo:d.k||'',cor:'',km:'',vaga:'',obs:'',ticket:String(n+1),avarias:[],fotos:[],avisou:false,recebeu:'',ciencia:'',devolveu:'',entrada:Date.now(),saida:0};carros.push(c);await salva();busca='';vai('receber')},
 abre(d){c=carros.find(k=>k.id===d.id);vai(c.status==='rascunho'?'receber':'carro')},
 aba(d){aba=d.k;mostra=60;pinta()},mais(){mostra+=60;$('lista').innerHTML=lista()},sonova(){soNova=!soNova;pinta()},
-modelo(d){c.modelo=d.k;$('modelo').value=d.k;$('sug').hidden=true;$('modelo').blur();salva()},
-async camplaca(){preparaLeitor().catch(()=>{});modo='placa';$('camt').textContent='Encaixe a placa na moldura';try{await ligaCam()}catch{$('pfile').click()}},
+abremod(){$('qm').value='';listaMod();$('pick').showModal();$('qm').focus()},fechamod(){$('pick').close()},
+modelo(d){c.modelo=d.k;$('pick').close();if($('modelo'))$('modelo').lastChild.textContent=d.k;salva()},
+async camplaca(){preparaLeitor().catch(()=>{});modo='placa';$('camt').textContent='Aponte para a placa';try{if(await ligaCam())aoVivo()}catch{$('pfile').click()}},
 async luz(d,b){const on=!b.dataset.on;try{await fluxo.getVideoTracks()[0].applyConstraints({advanced:[{torch:on}]});b.dataset.on=on?'1':''}catch{toast('A luz não funcionou neste celular.')}},
-tiro(){if(!$('vid').videoWidth)return;if(modo==='placa'){const k=recorta($('mol'),1000);$('cam').close();return usaPlaca(k)}
+tiro(){if(!$('vid').videoWidth)return;if(modo==='placa'){const k=recorta(area2(),1100);$('cam').close();return usaPlaca(k)}
 const g=$('guia'),k=recorta(g,1024),alvo=c,n=gp+'-'+VOLTA[gi][0];g.classList.add('pisca');setTimeout(()=>g.classList.remove('pisca'),120);const t=carimba(k).then(d=>grava(alvo,n,d));t.catch(()=>toast('Não consegui salvar a foto.'));gfila.push(t);segue()},
 fechacam(){$('cam').close()},
 usaaj(){const [x,y,w,h]=aj.area(),k=document.createElement('canvas');k.width=Math.min(1000,Math.round(w));k.height=Math.round(k.width*h/w);k.getContext('2d').drawImage(aj.k,x,y,w,h,0,0,k.width,k.height);dlg.close();usaPlaca(k)},cfg(){vai('cfg')},
